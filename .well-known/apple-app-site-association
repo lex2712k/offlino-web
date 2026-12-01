@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2BFF3HJ9ZG.eu.offlino.games"],
+        "components": [{ "/": "/d/*", "comment": "Rätsel-Duell" }, { "/": "/d", "comment": "Rätsel-Duell" }]
+      }
+    ]
+  }
+}

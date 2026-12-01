@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rätsel-Duell – Offlino</title>
+<meta name="description" content="Du wurdest zu einem Rätsel-Duell in Offlino herausgefordert.">
+<meta property="og:title" content="Rätsel-Duell in Offlino">
+<meta property="og:description" content="Gleiches Rätsel, gleiche Chance – schaffst du es besser?">
+<meta property="og:image" content="https://offlino.eu/maskottchen.webp">
+<meta name="apple-itunes-app" content="app-id=6840680002">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .duel { text-align:center; }
+  .duel img { width:150px; height:auto; }
+  .duel h1 { margin:10px 0 6px; }
+  .what { display:inline-block; margin:6px 0 14px; padding:6px 14px; border-radius:14px; background:#E6F6F7; font-weight:900; color:var(--deep); }
+  .btns { justify-content:center; }
+  .btn.big { font-size:19px; padding:15px 22px; }
+  .btn.alt { background:#fff; box-shadow:0 4px 0 rgba(12,74,82,.25); border:2px solid #CFE7EA; }
+  .small { font-size:14px; color:#4A5B60; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="../icon.png" alt=""><a href="../index.html">Offlino</a></div></header>
+<main><div class="wrap">
+<div class="card duel">
+  <img src="../maskottchen.webp" alt="">
+  <h1 id="title">Du wurdest herausgefordert!</h1>
+  <div class="what" id="what">Rätsel-Duell</div>
+  <p>Gleiches Rätsel, gleiche Chance: Wer weniger Fehler macht, gewinnt. Bei Gleichstand entscheiden Hilfen und dann die Zeit.</p>
+  <div class="btns">
+    <a class="btn big" id="open" href="offlino://d">In Offlino öffnen</a>
+    <a class="btn alt" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002">Offlino kostenlos laden</a>
+  </div>
+  <p class="small" style="margin-top:18px">Noch nicht installiert? Lade Offlino, öffne danach diesen Link noch einmal und tippe auf „In Offlino öffnen“.</p>
+  <p class="small"><em>You've been challenged to a puzzle duel in Offlino. Install the app, then open this link again.</em></p>
+</div>
+</div></main>
+<footer><div class="wrap"><a href="../index.html">Start</a><a href="../support.html">Support</a><a href="../datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><br>© 2026 Offlino</div></footer>
+<script>
+(function () {
+  var code = (location.hash || '').replace(/^#(duel=)?/, '');
+  if (!/^[A-Za-z0-9_-]+$/.test(code)) return;
+  document.getElementById('open').href = 'offlino://d#' + code;
+  var NAMES = { sudoku: 'Sudoku', minesweeper: 'Minesweeper', nonogramme: 'Nonogramme', kronen: 'Kronen-Rätsel', shikaku: 'Shikaku', hashi: 'Brücken', pfad: 'Pfad füllen', farben: 'Farben verbinden', pfeile: 'Pfeile', mahjong: 'Mahjong', solitaire: 'Solitaire', freecell: 'Freecell', spider: 'Spider' };
+  var STAGES = ['Einfach', 'Mittel', 'Schwer', 'Ultra'];
+  try {
+    var s = code.replace(/-/g, '+').replace(/_/g, '/'); s += '==='.slice((s.length + 3) % 4);
+    var d = JSON.parse(decodeURIComponent(escape(atob(s))));
+    var name = String(d[4][0] || '').slice(0, 14), g = NAMES[d[1]];
+    if (!g) return;
+    var word = /solitaire|freecell|spider/.test(d[1]) ? 'Spiel ' : 'Level ';
+    if (d[5]) document.getElementById('title').textContent = 'Duell-Ergebnis: ' + name + ' gegen ' + String(d[5][0] || '').slice(0, 14);
+    else if (name) document.getElementById('title').textContent = name + ' fordert dich heraus!';
+    document.getElementById('what').textContent = g + ' · ' + (STAGES[d[2]] || '') + ' · ' + word + (Number(d[3]) + 1);
+  } catch (e) { /* show the general text */ }
+})();
+</script>
+</body></html>
