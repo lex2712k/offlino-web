@@ -2,30 +2,294 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offlino – Spiele ohne Internet</title>
-<meta name="description" content="Offlino: Spiele ohne Internet. Sudoku, Solitaire, Wasser sortieren und viele mehr, offline und kostenlos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offlino – 29 Spiele ohne Internet</title>
+<meta name="description" content="Offlino: 29 Spiele ohne Internet in einer App. Sudoku, Solitaire, Wasser sortieren, Mahjong, 4 gewinnt, Ludo und mehr – allein, gegen den Bot oder mit Freunden. Kostenlos für iPhone und Android.">
 <meta name="apple-itunes-app" content="app-id=6840680002">
+<meta property="og:title" content="Offlino – 29 Spiele ohne Internet">
+<meta property="og:description" content="Rätsel, Karten- und Brettspiele in einer App. Komplett offline, kostenlos.">
+<meta property="og:image" content="https://offlino.eu/og/duell.jpg">
+<meta name="theme-color" content="#10A3B0">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Fredoka; font-weight: 700; font-display: swap; src: url(fonts/fredoka-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 600; font-display: swap; src: url(fonts/nunito-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url(fonts/nunito-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: Nunito; font-weight: 900; font-display: swap; src: url(fonts/nunito-latin-900-normal.woff2) format('woff2'); }
+
+:root { --petrol:#10A3B0; --deep:#0B6F78; --ink:#14232A; --coral:#EB5A43; --sun:#FFC53D; --bg:#F3FAFB; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; font: 600 17px/1.55 Nunito, system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img { display:block; max-width:100%; }
+a { color:#0B7C87; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+h1, h2, h3 { font-family: Fredoka, Nunito, system-ui, sans-serif; font-weight:700; letter-spacing:.2px; }
+h2 { font-size:clamp(30px, 4.4vw, 44px); line-height:1.08; margin:0 0 10px; }
+.lead { font-size:19px; color:#40525A; max-width:640px; margin:0 0 28px; }
+section { padding:76px 0; }
+
+.bar { position:absolute; inset:0 0 auto; z-index:5; padding:18px 0; }
+.bar .wrap { display:flex; align-items:center; gap:12px; }
+.bar img { width:46px; height:46px; border-radius:12px; box-shadow:0 3px 0 rgba(0,0,0,.18); }
+.bar .name { color:#fff; font:700 26px Fredoka, sans-serif; text-decoration:none; }
+.bar nav { margin-left:auto; display:flex; gap:20px; }
+.bar nav a { color:#fff; text-decoration:none; font-weight:800; opacity:.92; }
+@media (max-width:640px) { .bar nav { display:none; } }
+
+.hero { position:relative; overflow:hidden; color:#fff; padding:120px 0 96px;
+  background: radial-gradient(1200px 600px at 75% 30%, #2BC4CF 0%, rgba(43,196,207,0) 60%), linear-gradient(160deg, #13AEBA 0%, #0E8F9B 55%, #0B6F78 100%); }
+.rays { position:absolute; right:-10%; top:-30%; width:900px; height:900px; opacity:.16; pointer-events:none;
+  background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 24deg); border-radius:50%;
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%);
+  animation: spin 80s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+.hero > .wrap { position:relative; display:grid; grid-template-columns: 1.05fr .95fr; gap:30px; align-items:center; }
+.kicker { display:inline-block; background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.35); padding:6px 14px; border-radius:999px; font-weight:900; font-size:14px; letter-spacing:.6px; text-transform:uppercase; }
+.hero h1 { font-size:clamp(44px, 7.2vw, 84px); line-height:.98; margin:18px 0 18px; text-transform:uppercase; text-shadow:0 5px 0 rgba(0,0,0,.14); }
+.hero h1 .y { color:var(--sun); display:block; }
+.hero p.sub { font-size:20px; max-width:520px; margin:0 0 26px; opacity:.96; }
+.stage { position:relative; height:520px; }
+.stage .m { position:absolute; left:50%; top:52%; width:330px; transform:translate(-50%,-50%); filter: drop-shadow(0 22px 26px rgba(0,0,0,.28)); animation: bob 4s ease-in-out infinite; }
+.stage .t { position:absolute; width:118px; border-radius:24px; background:var(--c); border:5px solid #fff; box-shadow:0 8px 0 rgba(0,0,0,.18); padding:6px; animation: float 6s ease-in-out infinite; }
+.stage .t1 { left:2%; top:8%; rotate:-10deg; animation-delay:-1s; }
+.stage .t2 { right:4%; top:2%; rotate:8deg; animation-delay:-3s; }
+.stage .t3 { left:-2%; bottom:10%; rotate:7deg; animation-delay:-2s; }
+.stage .t4 { right:0; bottom:6%; rotate:-7deg; animation-delay:-4s; }
+.stage .t5 { left:40%; top:-4%; width:92px; rotate:-4deg; animation-delay:-5s; }
+@keyframes bob { 0%,100% { translate:0 0 } 50% { translate:0 -14px } }
+@keyframes float { 0%,100% { translate:0 0 } 50% { translate:0 -12px } }
+.hills { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:70px; }
+
+.stores { display:flex; gap:12px; flex-wrap:wrap; }
+.store { display:inline-flex; align-items:center; gap:12px; padding:11px 22px 11px 16px; border-radius:16px; background:#14232A; color:#fff; text-decoration:none; box-shadow:0 5px 0 rgba(0,0,0,.28); min-width:200px; transition: transform .12s; }
+.store:hover { transform: translateY(-2px); }
+.store svg { width:28px; height:28px; flex:none; }
+.store span { display:flex; flex-direction:column; line-height:1.12; }
+.store .sub { font-size:12.5px; opacity:.8; font-weight:800; }
+.store .main { font:700 21px Fredoka, sans-serif; }
+.store.soon { background:rgba(20,35,42,.42); box-shadow:none; cursor:default; }
+.store.soon:hover { transform:none; }
+.note { margin-top:14px; font-size:14px; opacity:.88; }
+
+.facts { margin-top:-50px; position:relative; z-index:3; }
+.facts .row { display:grid; grid-template-columns: repeat(5, 1fr); background:#fff; border-radius:26px; box-shadow:0 6px 0 rgba(12,74,82,.12), 0 18px 40px rgba(12,74,82,.10); overflow:hidden; }
+.fact { padding:24px 14px; text-align:center; border-right:2px solid #EEF4F5; }
+.fact:last-child { border-right:0; }
+.fact b { display:block; font:700 clamp(30px,4vw,44px)/1 Fredoka, sans-serif; color:var(--c); }
+.fact span { display:block; margin-top:6px; font-weight:800; color:#51636A; font-size:15px; }
+@media (max-width:760px) { .facts .row { grid-template-columns: repeat(2,1fr); } .fact { border-bottom:2px solid #EEF4F5; } .fact:nth-child(2n) { border-right:0; } .fact:last-child { grid-column: span 2; border-bottom:0; } }
+
+.shots { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 22px 22px; margin:0 -22px; scrollbar-width:thin; }
+.shots img { flex:none; width:250px; height:auto; border-radius:26px; scroll-snap-align:center; box-shadow:0 10px 26px rgba(12,74,82,.18); }
+
+.games { background:#fff; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 22px; }
+.chip { border:0; cursor:pointer; padding:9px 16px; border-radius:999px; background:#EAF4F5; color:var(--deep); font:900 15px Nunito, sans-serif; }
+.chip[aria-pressed="true"] { background:var(--petrol); color:#fff; box-shadow:0 3px 0 var(--deep); }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:16px; }
+@media (max-width:420px) { .grid { grid-template-columns: repeat(2, 1fr); gap:12px; } }
+.tile { position:relative; aspect-ratio: 1 / 1.02; border-radius:22px; background:var(--c); border:4px solid #fff; box-shadow:0 6px 0 rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.05); overflow:hidden; transition: transform .15s; }
+.tile:hover { transform: translateY(-3px) rotate(-1deg); }
+.tile .n { position:absolute; z-index:2; left:12px; top:10px; right:10px; color:#fff; font:700 17px/1.1 Fredoka, sans-serif; text-transform:uppercase; text-shadow:0 2px 0 rgba(0,0,0,.16); }
+.tile img { position:absolute; right:-8%; bottom:-7%; width:70%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.2)); }
+.tile.hide { display:none; }
+
+.feat { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+@media (max-width:900px) { .feat { grid-template-columns: repeat(2,1fr); } }
+@media (max-width:560px) { .feat { grid-template-columns: 1fr; } }
+.card { background:#fff; border-radius:24px; padding:24px; box-shadow:0 5px 0 rgba(12,74,82,.10); position:relative; overflow:hidden; }
+.card .ic { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:28px; background:var(--c); box-shadow:0 4px 0 rgba(0,0,0,.14); margin-bottom:14px; }
+.card h3 { font-size:22px; margin:0 0 6px; }
+.card p { margin:0; color:#4A5B60; font-size:16px; }
+.card .tag { position:absolute; right:16px; top:18px; font-size:12px; font-weight:900; color:#fff; background:var(--coral); padding:3px 9px; border-radius:999px; }
+
+.band { background: linear-gradient(135deg, #FFC53D, #FF9E3D); border-radius:30px; padding:34px; display:grid; grid-template-columns: auto 1fr; gap:26px; align-items:center; box-shadow:0 6px 0 #D98A1E; }
+.band img { width:150px; }
+.band p { margin:0; font-size:18px; }
+@media (max-width:640px) { .band { grid-template-columns:1fr; text-align:center; padding:28px 22px; } .band img { margin:0 auto; width:120px; } }
+
+details { background:#fff; border-radius:18px; padding:16px 20px; margin-bottom:12px; box-shadow:0 4px 0 rgba(12,74,82,.08); }
+summary { cursor:pointer; font:700 19px Fredoka, sans-serif; list-style:none; display:flex; justify-content:space-between; gap:10px; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:'+'; font-size:24px; line-height:1; color:var(--petrol); }
+details[open] summary::after { content:'–'; }
+details p { margin:10px 0 2px; color:#4A5B60; }
+
+.final { color:#fff; text-align:center; background: linear-gradient(160deg, #13AEBA, #0B6F78); position:relative; overflow:hidden; }
+.final h2 { font-size:clamp(34px,5vw,56px); text-transform:uppercase; }
+.final .stores { justify-content:center; margin-top:24px; }
+.final img.m { width:150px; margin:0 auto 10px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); }
+.final .rays { left:50%; right:auto; top:-55%; margin-left:-450px; }
+footer { padding:28px 0 46px; font-size:14px; color:#4A5B60; }
+footer a { margin-right:16px; }
+
+@media (max-width:900px) {
+  .hero { padding:92px 0 88px; }
+  .hero > .wrap { grid-template-columns:1fr; gap:6px; }
+  .stage { height:330px; order:-1; }
+  .stage .m { width:210px; }
+  .stage .t { width:84px; border-radius:18px; border-width:4px; padding:4px; }
+  .stage .t5 { width:66px; left:42%; top:-2%; }
+  .stage .t1 { left:4%; } .stage .t3 { left:2%; } .stage .t4 { right:2%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+</style>
 </head>
 <body>
-<header><div class="wrap"><img src="icon.png" alt=""><a href="index.html">Offlino</a></div></header>
-<main><div class="wrap">
-<div class="card hero">
-  <img src="maskottchen.webp" alt="Offlino-Maskottchen">
-  <div>
-    <h1>Spiele ohne Internet</h1>
-    <p>Offlino bündelt 29 Spiele in einer App: Sudoku, Solitaire, Wasser sortieren, Minesweeper, Mahjong, Ludo, Yatzy und viele mehr. Allein, gegen den Bot oder mit Freunden an einem Handy. Alles funktioniert offline.</p>
-    <p><em>29 games in one app. Play alone, against a bot or with friends. Works offline.</em></p>
+
+<header class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="bar"><div class="wrap">
+    <img src="icon.png" alt=""><a class="name" href="index.html">Offlino</a>
+    <nav><a href="#spiele">Spiele</a><a href="#extras">Extras</a><a href="#fragen">Fragen</a><a href="support.html">Support</a></nav>
+  </div></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker">Kostenlos · iPhone &amp; Android</span>
+      <h1>Kein WLAN?<span class="y">Kein Problem.</span></h1>
+      <p class="sub">29 Spiele in einer App: Rätsel, Karten- und Brettspiele. Allein, gegen den Bot oder mit Freunden an einem Handy. Im Flugzeug, im Zug, im Funkloch.</p>
+      <div class="stores">
+        <a class="store" data-store="ios" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1.5 1.5 0 0 1 1.5 1.5v8.4l2.9-2.9a1.5 1.5 0 1 1 2.1 2.1l-5.5 5.5a1.5 1.5 0 0 1-2.1 0L5.4 12a1.5 1.5 0 1 1 2.1-2.1l3 2.9V4.5A1.5 1.5 0 0 1 12 3zM5 19.5h14a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3z"/></svg><span><span class="sub">Laden im</span><span class="main">App Store</span></span></a>
+        <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1.5 1.5 0 0 1 1.5 1.5v8.4l2.9-2.9a1.5 1.5 0 1 1 2.1 2.1l-5.5 5.5a1.5 1.5 0 0 1-2.1 0L5.4 12a1.5 1.5 0 1 1 2.1-2.1l3 2.9V4.5A1.5 1.5 0 0 1 12 3zM5 19.5h14a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3z"/></svg><span><span class="sub">Jetzt bei</span><span class="main">Google Play</span></span></a>
+      </div>
+      <p class="note">Ohne Konto, ohne Abo. <em>29 games, no internet needed.</em></p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="t t1" style="--c:#1E9BF0"><img src="img/tiles/sudoku.webp" alt=""></div>
+      <div class="t t2" style="--c:#E0A21B"><img src="img/tiles/kronen.webp" alt=""></div>
+      <div class="t t3" style="--c:#4A6CF7"><img src="img/tiles/wasser.webp" alt=""></div>
+      <div class="t t4" style="--c:#FF6A52"><img src="img/tiles/vier.webp" alt=""></div>
+      <div class="t t5" style="--c:#27B866"><img src="img/tiles/solitaire.webp" alt=""></div>
+      <img class="m" src="img/ultra.webp" alt="">
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#F3FAFB" d="M0 40 C 240 0 480 70 720 36 C 960 4 1200 64 1440 30 L1440 70 L0 70 Z"/></svg>
+</header>
+
+<div class="facts"><div class="wrap"><div class="row">
+  <div class="fact" style="--c:#10A3B0"><b>29</b><span>Spiele</span></div>
+  <div class="fact" style="--c:#EB5A43"><b>10.000+</b><span>Level</span></div>
+  <div class="fact" style="--c:#7B5CF0"><b>4</b><span>Stufen bis Ultra</span></div>
+  <div class="fact" style="--c:#22B07D"><b>9</b><span>Sprachen</span></div>
+  <div class="fact" style="--c:#E0A21B"><b>0 MB</b><span>Internet nötig</span></div>
+</div></div></div>
+
+<section>
+  <div class="wrap">
+    <h2>So sieht's aus</h2>
+    <p class="lead">Kräftige Farben, flüssige Animationen und ein Würfel-Maskottchen, das mit dir feiert.</p>
+    <div class="shots">
+      <img src="img/shots/1-home.webp" alt="Startseite von Offlino mit allen Spielen" loading="lazy" width="560" height="1217">
+      <img src="img/shots/3-kronen.webp" alt="Kronen-Rätsel" loading="lazy" width="560" height="1217">
+      <img src="img/shots/2-tipp.webp" alt="Tipp mit Erklärung" loading="lazy" width="560" height="1217">
+      <img src="img/shots/4-wasser.webp" alt="Wasser sortieren" loading="lazy" width="560" height="1217">
+      <img src="img/shots/5-vier.webp" alt="4 gewinnt gegen den Bot" loading="lazy" width="560" height="1217">
+      <img src="img/shots/6-mahjong.webp" alt="Mahjong" loading="lazy" width="560" height="1217">
+    </div>
+  </div>
+</section>
+
+<section class="games" id="spiele">
+  <div class="wrap">
+    <h2>Alle 29 Spiele</h2>
+    <p class="lead">Jedes mit vier Stufen von Einfach bis Ultra und einer Anleitung zum Mitmachen. Alle Logik-Rätsel sind garantiert lösbar, ohne Raten.</p>
+    <div class="chips" role="group" aria-label="Spiele filtern">
+      <button class="chip" data-f="all" aria-pressed="true">Alle</button>
+      <button class="chip" data-f="r" aria-pressed="false">Rätsel</button>
+      <button class="chip" data-f="s" aria-pressed="false">Sortieren</button>
+      <button class="chip" data-f="k" aria-pressed="false">Karten</button>
+      <button class="chip" data-f="z" aria-pressed="false">Zu zweit</button>
+      <button class="chip" data-f="g" aria-pressed="false">Für die Runde</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="wrap">
+    <h2>Mehr als nur Spiele</h2>
+    <p class="lead">Kleine Extras, die Offlino zur Lieblings-App für zwischendurch machen.</p>
+    <div class="feat">
+      <div class="card"><div class="ic" style="--c:#FF6A52">⚔️</div><span class="tag">Neu</span><h3>Rätsel-Duell per Link</h3><p>Rätsel gelöst? Schick es per WhatsApp an einen Freund. Er bekommt genau dasselbe Level, und wer weniger Fehler macht, gewinnt.</p></div>
+      <div class="card"><div class="ic" style="--c:#5468FF">📸</div><span class="tag">Neu</span><h3>Dein Foto als Rätsel</h3><p>Mach aus einem Foto ein Nonogramm. Am Ende taucht dein Bild Stück für Stück wieder auf.</p></div>
+      <div class="card"><div class="ic" style="--c:#E0A21B">💡</div><h3>Tipps, die erklären</h3><p>Kein stumpfes Vorsagen: Jeder Tipp zeigt, warum der Zug stimmt. So wirst du von Rätsel zu Rätsel besser.</p></div>
+      <div class="card"><div class="ic" style="--c:#22B07D">📅</div><h3>Rätsel des Tages</h3><p>Jeden Tag drei neue Rätsel und deine Tage-Serie. Wie lange hältst du durch?</p></div>
+      <div class="card"><div class="ic" style="--c:#7B5CF0">👯</div><h3>Zu zweit an einem Handy</h3><p>Handy zwischen euch, jeder hat seine Seite. Mit Namen und laufendem Spielstand, bei Imposter bis zu 10 Spieler.</p></div>
+      <div class="card"><div class="ic" style="--c:#1E9BF0">📱</div><h3>Widget &amp; Sicherung</h3><p>Deine Serie direkt auf dem Homescreen (iPhone), und dein Fortschritt zieht beim Handywechsel automatisch mit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <img src="img/trophy.webp" alt="" loading="lazy" width="207" height="360">
+      <div>
+        <h2>Fair, auch ohne Geld</h2>
+        <p>Alles ist kostenlos spielbar. Werbung gibt es nur zwischen den Leveln, nie mitten im Spiel und nie am ersten Tag. Wer sie nicht will, kauft einmal „Werbefrei“: für immer, kein Abo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fragen" style="padding-top:20px">
+  <div class="wrap" style="max-width:820px">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Brauche ich wirklich kein Internet?</summary><p>Nein. Alle 29 Spiele laufen komplett offline, auch im Flugmodus. Internet brauchst du nur für Käufe, Duell-Links und freiwillige Belohnungsvideos.</p></details>
+    <details><summary>Was kostet Offlino?</summary><p>Die App ist kostenlos. Optional gibt es Token-Pakete für Extra-Hilfen und „Werbefrei“ als Einmalkauf. Es gibt kein Abo.</p></details>
+    <details><summary>Ist Offlino für Kinder?</summary><p>Offlino ist für alle gedacht, die gern knobeln, ausdrücklich auch für Erwachsene. In den Stores ist die App ab 13 Jahren freigegeben, weil sie Werbung zeigt.</p></details>
+    <details><summary>Geht mein Fortschritt beim Handywechsel verloren?</summary><p>Nein. Auf dem iPhone sichert Offlino deinen Stand über iCloud, auf Android über die normale Android-Sicherung deines Google-Kontos.</p></details>
+    <details><summary>Welche Daten sammelt Offlino?</summary><p>Kein Konto, keine Anmeldung. Für die Werbung fragt dich die App nach deiner Einwilligung. Alles Weitere steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></details>
+    <details><summary>Ich habe einen Fehler gefunden. Wohin damit?</summary><p>Schreib uns an <a href="mailto:support@offlino.eu">support@offlino.eu</a>. Wir lesen jede Nachricht.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <img class="m" src="img/einfach.webp" alt="" loading="lazy" width="300" height="300">
+    <h2>Bereit für die nächste Runde?</h2>
+    <p style="font-size:19px;margin:0">Lade Offlino kostenlos und spiel los, mit oder ohne Netz.</p>
     <div class="stores">
       <a class="store" data-store="ios" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1.5 1.5 0 0 1 1.5 1.5v8.4l2.9-2.9a1.5 1.5 0 1 1 2.1 2.1l-5.5 5.5a1.5 1.5 0 0 1-2.1 0L5.4 12a1.5 1.5 0 1 1 2.1-2.1l3 2.9V4.5A1.5 1.5 0 0 1 12 3zM5 19.5h14a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3z"/></svg><span><span class="sub">Laden im</span><span class="main">App Store</span></span></a>
       <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1.5 1.5 0 0 1 1.5 1.5v8.4l2.9-2.9a1.5 1.5 0 1 1 2.1 2.1l-5.5 5.5a1.5 1.5 0 0 1-2.1 0L5.4 12a1.5 1.5 0 1 1 2.1-2.1l3 2.9V4.5A1.5 1.5 0 0 1 12 3zM5 19.5h14a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3z"/></svg><span><span class="sub">Jetzt bei</span><span class="main">Google Play</span></span></a>
     </div>
-    <div class="btns"><a class="btn" href="support.html">Support</a></div>
   </div>
-</div>
-</div></main>
+</section>
+
 <footer><div class="wrap"><a href="index.html">Start</a><a href="support.html">Support</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><br>© 2026 Offlino</div></footer>
+
+<script>
+(function () {
+  var G = [
+    ['sudoku','Sudoku','#1E9BF0','r'],['kronen','Kronen-Rätsel','#E0A21B','r'],['nonogramme','Nonogramme','#5468FF','r'],
+    ['minesweeper','Minesweeper','#FF8A1F','r'],['shikaku','Shikaku','#7FB33A','r'],['hashi','Brücken','#2F80ED','r'],
+    ['pfad','Pfad füllen','#3B4A6B','r'],['farben','Farben verbinden','#25305E','r'],['pfeile','Pfeile','#00A6A6','r'],
+    ['zahlenpaare','Zahlenpaare','#E05297','r'],
+    ['wasser','Wasser sortieren','#4A6CF7','s'],['schrauben','Schrauben sortieren','#5B45C9','s'],['holzbloecke','Holzblöcke','#C8553D','s'],
+    ['2048','2048','#8A5CF6','s'],['mahjong','Mahjong','#1FA38E','s'],
+    ['solitaire','Solitaire','#27B866','k'],['freecell','Freecell','#1976D2','k'],['spider','Spider','#D6336C','k'],['maumau','Mau-Mau','#E2543F','k'],
+    ['vier','4 gewinnt','#FF6A52','z'],['ttt','Tic-Tac-Toe','#3D7BF7','z'],['schiffe','Schiffe versenken','#1270C2','z'],
+    ['dame','Dame','#B07A3E','z'],['muehle','Mühle','#D9893A','z'],['reversi','Reversi','#12A38F','z'],
+    ['ludo','Ludo','#F2A93B','g'],['yatzy','Yatzy','#7B5CF0','g'],['paare','Paare finden','#14B8A6','g'],['imposter','Imposter','#6A4FD6','g']
+  ];
+  var grid = document.getElementById('grid'), h = '';
+  G.forEach(function (g) {
+    h += '<div class="tile" data-k="' + g[3] + '" style="--c:' + g[2] + '"><span class="n">' + g[1] + '</span><img src="img/tiles/' + g[0] + '.webp" alt="" loading="lazy"></div>';
+  });
+  grid.innerHTML = h;
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-f');
+      document.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      grid.querySelectorAll('.tile').forEach(function (t) { t.classList.toggle('hide', f !== 'all' && t.getAttribute('data-k') !== f); });
+    });
+  });
+})();
+</script>
 <script src="stores.js"></script>
-</body></html>
+</body>
+</html>
