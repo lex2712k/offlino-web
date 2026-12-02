@@ -1,10 +1,15 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "eu.offlino.games",
-    "sha256_cert_fingerprints": [
-      "95:38:DF:CC:93:F1:0A:CE:6D:08:7D:E5:27:82:C4:B7:7A:5C:CC:39:0F:48:F6:70:1C:58:BE:DB:CA:BB:D6:AE"
-    ]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.offlino.games",
+      "sha256_cert_fingerprints": [
+        "E6:EC:4A:AC:9E:3C:75:0F:96:1E:7F:39:99:89:6A:BE:7E:EE:02:02:2D:B5:8F:E0:81:1C:99:3B:5D:C4:C8:A4",
+        "95:38:DF:CC:93:F1:0A:CE:6D:08:7D:E5:27:82:C4:B7:7A:5C:CC:39:0F:48:F6:70:1C:58:BE:DB:CA:BB:D6:AE"
+      ]
+    }
   }
-}]
+]
