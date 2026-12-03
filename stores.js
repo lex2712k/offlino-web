@@ -14,8 +14,10 @@
     a.removeAttribute('href');
     a.classList.add('soon');
     a.setAttribute('aria-disabled', 'true');
-    var t = a.querySelector('.sub');
-    if (t) t.textContent = 'Bald verfügbar';
+    var t = document.createElement('span');
+    t.className = 'wait';
+    t.textContent = 'Android-Version wird gerade geprüft';
+    a.appendChild(t);
   }
 
   document.querySelectorAll('[data-store]').forEach(function (a) {
