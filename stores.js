@@ -4,7 +4,7 @@
   var S = {
     ios: 'https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002',
     android: 'https://play.google.com/store/apps/details?id=eu.offlino.games',
-    androidLive: false
+    androidLive: true
   };
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
