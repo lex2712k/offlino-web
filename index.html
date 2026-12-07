@@ -52,8 +52,8 @@ section { padding:76px 0; }
 .hero h1 { font-size:clamp(44px, 7.2vw, 84px); line-height:.98; margin:18px 0 18px; text-transform:uppercase; text-shadow:0 5px 0 rgba(0,0,0,.14); }
 .hero h1 .y { color:var(--sun); display:block; }
 .hero p.sub { font-size:20px; max-width:520px; margin:0 0 26px; opacity:.96; }
-.stage { position:relative; height:520px; }
-.stage .m { position:absolute; left:50%; top:52%; width:330px; transform:translate(-50%,-50%); filter: drop-shadow(0 22px 26px rgba(0,0,0,.28)); animation: bob 4s ease-in-out infinite; }
+.stage { position:relative; height:520px; display:grid; place-items:center; }
+.stage .m { position:relative; z-index:2; width:330px; margin-top:20px; filter: drop-shadow(0 22px 26px rgba(0,0,0,.28)); animation: bob 4s ease-in-out infinite; }
 .stage .t { position:absolute; width:118px; border-radius:24px; background:var(--c); border:5px solid #fff; box-shadow:0 8px 0 rgba(0,0,0,.18); padding:6px; animation: float 6s ease-in-out infinite; }
 .stage .t1 { left:2%; top:8%; rotate:-10deg; animation-delay:-1s; }
 .stage .t2 { right:4%; top:2%; rotate:8deg; animation-delay:-3s; }
@@ -127,13 +127,15 @@ footer { padding:28px 0 46px; font-size:14px; color:#4A5B60; }
 footer a { margin-right:16px; }
 
 @media (max-width:900px) {
-  .hero { padding:92px 0 88px; }
-  .hero > .wrap { grid-template-columns:1fr; gap:6px; }
-  .stage { height:330px; order:-1; }
-  .stage .m { width:210px; }
-  .stage .t { width:84px; border-radius:18px; border-width:4px; padding:4px; }
-  .stage .t5 { width:66px; left:42%; top:-2%; }
-  .stage .t1 { left:4%; } .stage .t3 { left:2%; } .stage .t4 { right:2%; }
+  .hero { padding:78px 0 72px; }
+  .hero > .wrap { grid-template-columns:1fr; gap:14px; }
+  .stage { height:250px; order:-1; }
+  .stage .m { width:180px; margin-top:14px; }
+  .stage .t { width:72px; border-radius:16px; border-width:4px; padding:3px; }
+  .stage .t5 { width:58px; left:calc(50% - 29px); top:-4%; }
+  .stage .t1 { left:4%; top:6%; } .stage .t2 { right:4%; top:4%; } .stage .t3 { left:2%; bottom:6%; } .stage .t4 { right:2%; bottom:4%; }
+  .hero h1 { margin:14px 0 12px; }
+  .hero p.sub { font-size:17px; margin-bottom:20px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
 </style>
