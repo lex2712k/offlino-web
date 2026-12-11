@@ -1,4 +1,4 @@
-/* Offlino Kurzlinks: offlino.eu/app, /tt, /ig, /yt – leiten je nach Gerät direkt in den richtigen Store.
+/* Offlino Kurzlinks: offlino.eu/app, /tt, /ig, /yt, /qr – leiten je nach Gerät direkt in den richtigen Store.
    Herkunft: Apple über Kampagnen-Link (pt/ct, sichtbar in App Store Connect › Analytics › Quellen),
    Google über referrer-UTM (Play Console › Nutzerakquisition). */
 (function () {
