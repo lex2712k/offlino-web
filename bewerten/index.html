@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Offlino bewerten</title>
+<link rel="icon" href="/favicon.png">
+<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#10A3B0;color:#fff;font:700 18px system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}img{width:96px;height:96px;border-radius:22px}p{font-weight:500;font-size:16px;max-width:320px;margin:0}a{color:#10A3B0;background:#FFC53D;padding:12px 22px;border-radius:14px;text-decoration:none}</style>
+</head>
+<body>
+<img src="/icon.png" alt="Offlino">
+<div>Danke, dass du Offlino bewertest! ⭐</div>
+<p id="hint">Du wirst gleich zum Store weitergeleitet.</p>
+<a id="ios" href="https://apps.apple.com/app/id6840680002?action=write-review">iPhone: im App Store bewerten</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games">Android: bei Google Play bewerten</a>
+<script>
+/* Bewertungs-Link: iPhone öffnet direkt das Bewertungsfenster im App Store,
+   Android den Play-Store-Eintrag (Google hat keinen direkten Bewerten-Link; Bewertung weiter unten im Eintrag). */
+(function () {
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var ios = document.getElementById('ios').href, android = document.getElementById('android').href;
+  if (isAndroid) { document.getElementById('hint').textContent = 'Im Play Store etwas nach unten scrollen und Sterne antippen.'; location.replace(android); }
+  else if (isIOS) location.replace(ios);
+  else document.getElementById('hint').textContent = 'Öffne diesen Link am Handy – oder wähle hier deinen Store:';
+})();
+</script>
+</body>
+</html>
