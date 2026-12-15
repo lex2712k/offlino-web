@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapcost – Kosten pro Nutzung</title>
+<meta name="description" content="Tapcost zeigt dir, was dich eine Nutzung wirklich kostet: Abos und Anschaffungen eintragen, bei jeder Nutzung einmal tippen, live sehen, was sich lohnt.">
+<link rel="icon" href="favicon.png">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url(jakarta.woff2) format("woff2-variations")}
+:root{--v:#6C5CF5;--v2:#4A3BD8;--mint:#2FD9A0;--text:#14162B;--muted:#5A5D72;--bg:#F4F3FA;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Jakarta,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(140deg,#7B6CFF,var(--v2));color:#fff;padding:24px 20px 30px}
+header .wrap{display:flex;align-items:center;gap:14px}
+header img{width:54px;height:54px;border-radius:14px;box-shadow:0 8px 20px rgba(20,10,80,.3)}
+header a{color:#fff;text-decoration:none;font-size:27px;font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:760px;margin:0 auto}
+main{padding:28px 20px 40px}
+h1{font-size:32px;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+h2{font-size:20px;margin:30px 0 8px;font-weight:800}
+p,li{font-size:16px}
+a{color:#4A3BD8}
+em{color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(74,59,216,.08)}
+.hero{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.hero>div:not(.ring){flex:1;min-width:250px}
+.ring{width:170px;height:170px;min-width:170px;border-radius:50%;background:conic-gradient(#FF6B3D 0 72%,rgba(255,107,61,.18) 0);display:flex;align-items:center;justify-content:center;flex:0 0 170px;margin:0 auto}
+.ring span{width:136px;height:136px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:30px;letter-spacing:-.02em}
+.ring small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:22px}
+.feat div{background:var(--card);border-radius:18px;padding:16px}
+.feat b{display:block;margin-bottom:4px}
+.btn{display:inline-block;padding:12px 18px;border-radius:16px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;margin:8px 8px 0 0}
+.mail{font-size:20px;font-weight:800}
+footer{padding:22px 20px 40px;font-size:14px;color:var(--muted)}
+footer a{margin-right:14px}
+@media (prefers-color-scheme:dark){:root{--text:#F2F2F7;--muted:#A0A3B8;--bg:#0E0F1C;--card:#1A1B2E}a{color:#A99DFF}.card,.feat div{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="icon.png" alt=""><a href="./">Tapcost</a></div></header>
+<main><div class="wrap">
+<div class="card hero">
+  <div class="ring"><span>4,64 €<small>pro Besuch</small></span></div>
+  <div>
+    <h1>Was kostet dich eine Nutzung?</h1>
+    <p>Trag deine Abos und Anschaffungen ein – Fitnessstudio, Ticket, Streaming, Konsole, Fahrrad. Tippe einmal, wenn du sie nutzt, und sieh live, wie der Preis pro Nutzung sinkt. Tapcost zeigt dir, was sich lohnt und welches Abo nur Geld verbrennt.</p>
+    <p><em>Add your subscriptions and purchases, tap once per use and watch the cost per use drop. Tapcost shows what pays off and which subscription just burns money.</em></p>
+    <a class="btn" href="support.html">Support</a>
+  </div>
+</div>
+<div class="feat">
+  <div><b>Ein Tipp pro Nutzung</b>In der App, im Widget auf dem Homescreen oder per Siri.</div>
+  <div><b>Abos im Blick</b>Hinweis, wenn ein Abo ungenutzt bleibt – mit Datum der nächsten Zahlung.</div>
+  <div><b>Ziele &amp; Meilensteine</b>„Unter 3 € pro Besuch“ – Tapcost zeigt, wie viele Nutzungen noch fehlen.</div>
+  <div><b>Deine Daten bleiben bei dir</b>Kein Konto, kein Tracking, kein Server. Sicherung über deine iCloud bzw. Google.</div>
+</div>
+<p style="margin-top:22px">Bald im App Store und bei Google Play. <em>Coming soon to the App Store and Google Play.</em></p>
+</div></main>
+<footer><div class="wrap"><a href="./">Start</a><a href="support.html">Support</a><a href="datenschutz.html">Datenschutz</a><a href="privacy.html">Privacy</a><a href="/impressum.html">Impressum</a><br>Tapcost ist eine App von <a href="/">Offlino</a> · © 2026 Lennart Wilhelm Brettar</div></footer>
+</body></html>
