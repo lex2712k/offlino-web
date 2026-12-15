@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapcost – Mit dir geteilt</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url(../jakarta.woff2) format("woff2-variations")}
+:root{--v:#5B4CF0;--text:#14162B;--muted:#5A5D72;--bg:#F4F3FA;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--text:#F2F3F8;--muted:#A3A7C2;--bg:#0E1020;--card:#191C30}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Jakarta,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:420px;background:var(--card);border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 10px 30px rgba(74,59,216,.12)}
+img{width:72px;height:72px;border-radius:18px}
+h1{font-size:26px;line-height:1.15;margin:14px 0 6px;font-weight:800;letter-spacing:-.02em}
+p{margin:0 0 18px;color:var(--muted);line-height:1.5}
+.thing{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border-radius:18px;padding:14px;margin:0 0 18px}
+.dot{width:42px;height:42px;border-radius:13px;flex:none}
+.thing b{display:block;font-size:17px}.thing span{color:var(--muted);font-size:14px}
+a.btn{display:block;background:var(--v);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:28px;padding:16px;margin-bottom:10px}
+a.sub{color:var(--v);font-weight:700;text-decoration:none;display:inline-block;padding:10px}
+</style>
+</head>
+<body>
+<main>
+<img src="../icon.png" alt="">
+<h1 id="h">Mit dir geteilt</h1>
+<p id="lead">Öffne den Link auf deinem Handy mit installierter Tapcost-App, dann trägst du es mit einem Tipp ein.</p>
+<div class="thing" id="thing" hidden><span class="dot" id="dot"></span><span><b id="name"></b><span id="info"></span></span></div>
+<a class="btn" id="open" href="#">In Tapcost öffnen</a>
+<a class="sub" id="get" href="../">Tapcost noch nicht installiert?</a>
+</main>
+<script>
+{
+const en = !/^de/i.test(navigator.language || '');
+const T = en ? { h: 'Shared with you', lead: 'Open this link on your phone with the Tapcost app installed and add it with one tap.', open: 'Open in Tapcost', get: 'Don’t have Tapcost yet?', split: n => `split ${n} ways`, share: s => `your share ${s}` }
+             : { h: 'Mit dir geteilt', lead: 'Öffne den Link auf deinem Handy mit installierter Tapcost-App, dann trägst du es mit einem Tipp ein.', open: 'In Tapcost öffnen', get: 'Tapcost noch nicht installiert?', split: n => `geteilt durch ${n}`, share: s => `dein Anteil ${s}` };
+if (en) document.documentElement.lang = 'en';
+document.getElementById('h').textContent = T.h;
+document.getElementById('lead').textContent = T.lead;
+document.getElementById('open').textContent = T.open;
+const get = document.getElementById('get'); get.textContent = T.get; if (en) get.href = '../?lang=en';
+const code = location.hash.slice(1);
+const ok = /^[A-Za-z0-9_-]{10,2000}$/.test(code);
+const app = 'tapcost://add#' + code;
+document.getElementById('open').href = ok ? app : '../';
+if (ok) {
+  try {
+    const bin = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
+    const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    if (p && p.v === 1 && typeof p.n === 'string' && Number.isInteger(p.a)) {
+      const money = c => new Intl.NumberFormat(en ? 'en-GB' : 'de-DE', { style: 'currency', currency: 'EUR' }).format(c / 100);
+      const sp = Number.isInteger(p.sp) && p.sp > 1 ? p.sp : 1;
+      document.getElementById('name').textContent = p.n.slice(0, 40);
+      document.getElementById('info').textContent = money(p.a) + (sp > 1 ? ' · ' + T.split(sp) + ' · ' + T.share(money(p.a / sp)) : '');
+      if (/^#[0-9A-Fa-f]{6}$/.test(p.col || '')) document.getElementById('dot').style.background = p.col;
+      document.getElementById('thing').hidden = false;
+    }
+  } catch (e) { /* only the button then */ }
+  // phones with the app: open it straight away
+  if (/iPhone|iPad|Android/i.test(navigator.userAgent)) setTimeout(() => { location.href = app; }, 300);
+}
+}
+</script>
+</body>
+</html>
