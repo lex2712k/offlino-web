@@ -19,7 +19,7 @@ h1{font-size:26px;line-height:1.15;margin:14px 0 6px;font-weight:800;letter-spac
 p{margin:0 0 18px;color:var(--muted);line-height:1.5}
 .thing{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border-radius:18px;padding:14px;margin:0 0 18px}
 .dot{width:42px;height:42px;border-radius:13px;flex:none}
-.thing b{display:block;font-size:17px}.thing span{color:var(--muted);font-size:14px}
+.thing b{display:block;font-size:17px;color:var(--text)}.thing span{color:var(--muted);font-size:14px}
 a.btn{display:block;background:var(--v);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:28px;padding:16px;margin-bottom:10px}
 a.sub{color:var(--v);font-weight:700;text-decoration:none;display:inline-block;padding:10px}
 </style>
@@ -36,8 +36,8 @@ a.sub{color:var(--v);font-weight:700;text-decoration:none;display:inline-block;p
 <script>
 {
 const en = !/^de/i.test(navigator.language || '');
-const T = en ? { h: 'Shared with you', lead: 'Open this link on your phone with the Tapcost app installed and add it with one tap.', open: 'Open in Tapcost', get: 'Don’t have Tapcost yet?', split: n => `split ${n} ways`, share: s => `your share ${s}` }
-             : { h: 'Mit dir geteilt', lead: 'Öffne den Link auf deinem Handy mit installierter Tapcost-App, dann trägst du es mit einem Tipp ein.', open: 'In Tapcost öffnen', get: 'Tapcost noch nicht installiert?', split: n => `geteilt durch ${n}`, share: s => `dein Anteil ${s}` };
+const T = en ? { h: 'Shared with you', lead: 'Open this link on your phone with the Tapcost app installed and add it with one tap.', open: 'Open in Tapcost', get: 'Don’t have Tapcost yet?', cyc: { week: 'a week', month: 'a month', quarter: 'a quarter', year: 'a year' }, split: n => `split ${n} ways`, share: s => `your share ${s}` }
+             : { h: 'Mit dir geteilt', lead: 'Öffne den Link auf deinem Handy mit installierter Tapcost-App, dann trägst du es mit einem Tipp ein.', open: 'In Tapcost öffnen', get: 'Tapcost noch nicht installiert?', cyc: { week: 'pro Woche', month: 'im Monat', quarter: 'im Quartal', year: 'im Jahr' }, split: n => `geteilt durch ${n}`, share: s => `dein Anteil ${s}` };
 if (en) document.documentElement.lang = 'en';
 document.getElementById('h').textContent = T.h;
 document.getElementById('lead').textContent = T.lead;
@@ -53,9 +53,10 @@ if (ok) {
     const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
     if (p && p.v === 1 && typeof p.n === 'string' && Number.isInteger(p.a)) {
       const money = c => new Intl.NumberFormat(en ? 'en-GB' : 'de-DE', { style: 'currency', currency: 'EUR' }).format(c / 100);
+      const cy = (p.k === 's' && T.cyc[p.c]) ? ' ' + T.cyc[p.c] : '';
       const sp = Number.isInteger(p.sp) && p.sp > 1 ? p.sp : 1;
       document.getElementById('name').textContent = p.n.slice(0, 40);
-      document.getElementById('info').textContent = money(p.a) + (sp > 1 ? ' · ' + T.split(sp) + ' · ' + T.share(money(p.a / sp)) : '');
+      document.getElementById('info').textContent = money(p.a) + cy + (sp > 1 ? ' · ' + T.split(sp) + ' · ' + T.share(money(p.a / sp)) : '');
       if (/^#[0-9A-Fa-f]{6}$/.test(p.col || '')) document.getElementById('dot').style.background = p.col;
       document.getElementById('thing').hidden = false;
     }
