@@ -2,49 +2,409 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://offlino.eu/vendlings/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vendlings – Idle-Automaten-Imperium</title>
-<meta name="description" content="Vendlings: Idle-Aufbauspiel mit Automaten. Eröffne Automaten, werte sie auf und baue ein Imperium von der Schule bis nach Tokio.">
-<link rel="icon" href="favicon.png">
+<meta name="description" content="Vendlings: Idle-Aufbauspiel mit Automaten. Eröffne Automaten, stell Betreuer ein und baue ein Imperium vom Schulhof bis ins neonbunte Tokio. Für iPhone und Android.">
+<meta property="og:title" content="Vendlings – Baue dein Automaten-Imperium">
+<meta property="og:description" content="Vom Schulhof bis ins neonbunte Tokio: Automaten eröffnen, Betreuer einstellen, kassieren, auch wenn du nicht spielst.">
+<meta property="og:image" content="https://offlino.eu/vendlings/img/de-1-imperium.webp">
+<meta name="theme-color" content="#6A3BF5">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="../fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendlings.css">
 <style>
-:root{--o:#FF9A1F;--o2:#FF6A3D;--p:#7B4DFF;--text:#1E1633;--bg:#FFF7EE}
-*{box-sizing:border-box}
-body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
-header{background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;padding:26px 20px 32px}
-header .wrap{display:flex;align-items:center;gap:14px}
-header img{width:56px;height:56px;border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-header a{color:#fff;text-decoration:none;font-size:28px;font-weight:900;letter-spacing:.5px}
-.wrap{max-width:760px;margin:0 auto}
-main{padding:28px 20px 40px}
-h1{font-size:30px;line-height:1.15;margin:0 0 14px}
-h2{font-size:20px;margin:28px 0 8px}
-p,li{font-size:16px}
-a{color:#5B32D6}
-.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 4px 0 rgba(123,77,255,.14)}
-.hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.hero img{width:170px;height:auto}
-.hero div{flex:1;min-width:240px}
-.btn{display:inline-block;padding:12px 18px;border-radius:16px;background:var(--p);color:#fff;font-weight:900;text-decoration:none;box-shadow:0 4px 0 #4A2BB0;margin:6px 8px 0 0}
-.mail{font-size:20px;font-weight:900}
-footer{padding:22px 20px 40px;font-size:14px;color:#5E5470}
-footer a{margin-right:14px}
-@media (prefers-color-scheme:dark){:root{--text:#F3EEFF;--bg:#17122A}.card{background:#241C3D;box-shadow:none}a{color:#B9A2FF}footer{color:#B3A9C9}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:120px 0 120px;
+  background:radial-gradient(800px 520px at 80% 40%,#FF7AC8 0%,rgba(255,122,200,0) 60%),radial-gradient(700px 500px at 10% 100%,#FF9A1F 0%,rgba(255,154,31,0) 60%),linear-gradient(155deg,#8A55FF 0%,#6A3BF5 45%,#4B1FC9 100%)}
+.rays{position:absolute;right:-14%;top:-36%;width:940px;height:940px;opacity:.14;pointer-events:none;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#fff 0deg 8deg,transparent 8deg 22deg);
+  -webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:spin 90s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain img{position:absolute;top:-60px;width:34px;opacity:.9;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(1100px) rotate(540deg)}}
+.hero>.wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center}
+.kicker{display:inline-block;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.32);padding:6px 14px;border-radius:999px;font-weight:900;font-size:13.5px;letter-spacing:.6px;text-transform:uppercase}
+.hero h1{font-size:clamp(44px,6.8vw,82px);line-height:.98;margin:18px 0 18px}
+.hero h1 .y{display:block;padding:0 .04em .12em 0;margin-bottom:-.12em;background:linear-gradient(90deg,#FFE066,#FFB23F 55%,#FF8A3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:20px;max-width:520px;margin:0 0 26px;opacity:.96}
+.note{margin-top:16px;font-size:14.5px;opacity:.9;font-weight:700}
+
+.stage{position:relative;height:600px}
+.phone{position:absolute;width:262px;border-radius:44px;background:#0B0B14;padding:9px;box-shadow:0 30px 60px rgba(30,6,90,.5)}
+.phone img{border-radius:36px;width:100%}
+.phone.p1{left:50%;top:6px;margin-left:-50px;z-index:2;animation:bob 5s ease-in-out infinite}
+.phone.p2{left:50%;top:76px;margin-left:-238px;rotate:-8deg;animation:bob 6s ease-in-out -2s infinite}
+.vendi{position:absolute;z-index:4;width:150px;left:-4%;bottom:-2%;filter:drop-shadow(0 16px 22px rgba(30,6,90,.45));animation:hop 3.2s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes hop{0%,62%,100%{translate:0 0;scale:1 1}70%{translate:0 0;scale:1.06 .92}80%{translate:0 -26px;scale:.96 1.05}90%{translate:0 0;scale:1.04 .95}}
+.pill{position:absolute;z-index:3;background:#fff;color:var(--text0);border-radius:20px;padding:10px 16px 10px 12px;font-weight:900;box-shadow:0 14px 30px rgba(30,6,90,.32);animation:float 6s ease-in-out infinite;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.pill img{width:34px;height:auto}
+.pill small{display:block;font-weight:700;font-size:12px;color:#6B6386}
+.pill .big{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em;line-height:1.05;font-variant-numeric:tabular-nums}
+.pill.a{right:-3%;top:40%;animation-delay:-1s}
+.pill.b{right:4%;bottom:4%;animation-delay:-3s;background:linear-gradient(135deg,#2BD67B,#14B866);color:#fff}
+.pill.b small{color:rgba(255,255,255,.88)}
+.pill.c{left:8%;top:2%;animation-delay:-4s;background:linear-gradient(135deg,#FFC93D,#FF9A1F);color:#4A2A00;font-size:15px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px}
+.hills path{fill:var(--bg)}
+
+/* facts */
+.facts{margin-top:-56px;position:relative;z-index:3}
+.facts .row{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.fact{padding:24px 10px;text-align:center;border-right:2px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:clamp(30px,3.8vw,44px);line-height:1;color:var(--c)}
+.fact span{display:block;margin-top:7px;font-weight:800;color:var(--muted);font-size:14.5px}
+@media (max-width:760px){.facts .row{grid-template-columns:repeat(2,1fr)}.fact{border-bottom:2px solid var(--line)}.fact:nth-child(2n){border-right:0}.fact:last-child{grid-column:span 2;border-bottom:0}}
+
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 22px 24px;margin:0 -22px;scrollbar-width:thin}
+.shots img{flex:none;width:250px;border-radius:26px;scroll-snap-align:center;box-shadow:0 12px 28px rgba(80,30,180,.22)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--card);border-radius:24px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:23px;margin-bottom:14px;box-shadow:0 4px 0 rgba(0,0,0,.16)}
+.step h3{font-size:22px;margin:0 0 6px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+.step .art{position:absolute;right:14px;top:14px;width:62px;opacity:.95}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* parade */
+.parade{overflow:hidden;padding:26px 0 6px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.parade .track{display:flex;gap:26px;width:max-content;animation:slide 48s linear infinite}
+.parade img{height:118px;width:auto;filter:drop-shadow(0 10px 10px rgba(60,20,140,.18));transition:transform .2s}
+.parade img:hover{transform:translateY(-8px) scale(1.06)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* worlds */
+.worlds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.world{position:relative;border-radius:28px;overflow:hidden;min-height:440px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;box-shadow:var(--shadow);isolation:isolate}
+.world>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.world:hover>img.bg{transform:scale(1.05)}
+.world::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(20,8,50,.82) 100%)}
+.world .chip{align-self:flex-start;font-weight:900;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--c);margin-bottom:10px}
+.world h3{font-size:30px;margin:0 0 6px}
+.world p{margin:0;font-size:16px;opacity:.94}
+.world .ms{display:flex;gap:6px;margin-bottom:12px}
+.world .ms img{height:70px;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@media (max-width:900px){.worlds{grid-template-columns:1fr 1fr}.world.ev{grid-column:span 2;min-height:340px}}
+@media (max-width:600px){.worlds{grid-template-columns:1fr}.world.ev{grid-column:auto}.world{min-height:380px}}
+
+/* features */
+.alt{background:var(--card)}
+@media (prefers-color-scheme:dark){.alt{background:#1A1436}}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.feat{grid-template-columns:1fr}}
+.fcard{background:var(--card);box-shadow:var(--shadow);border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.fcard .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.16);margin-bottom:14px}
+.fcard .ic img{width:36px;height:36px;object-fit:contain}
+.fcard h3{font-size:21px;margin:0 0 6px}
+.fcard p{margin:0;color:var(--muted);font-size:16px}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split .ph{display:flex;gap:16px;justify-content:center}
+.split .ph img{width:46%;max-width:250px;border-radius:26px;box-shadow:0 14px 30px rgba(80,30,180,.24)}
+.split .ph img:last-child{margin-top:40px}
+.split ul{list-style:none;padding:0;margin:0}
+.split li{padding:10px 0 10px 40px;position:relative;font-weight:700}
+.split li::before{content:"";position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:9px;background:#22C76E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat}
+@media (max-width:820px){.split{grid-template-columns:1fr}.split .ph{order:-1}}
+
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.item{background:var(--card);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow);position:relative}
+.item h3{margin:0 0 4px;font-size:21px}
+.item .amt{font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:30px;line-height:1.15}
+.item p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.item.best{background:linear-gradient(155deg,#FFB23F,#FF7A2F);color:#fff}
+.item.best p{color:rgba(255,255,255,.9)}
+.item .tag{position:absolute;right:14px;top:-11px;font-size:12px;font-weight:900;color:#fff;background:var(--p);padding:4px 10px;border-radius:999px}
+.fine{margin-top:18px;text-align:center;font-weight:700;color:var(--muted)}
+@media (max-width:900px){.shop{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.shop{grid-template-columns:1fr}}
+
+/* fair band */
+.band{background:linear-gradient(135deg,#22C76E,#0FA38A);color:#fff;border-radius:30px;padding:34px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;box-shadow:0 6px 0 #0B8A6F}
+.band .clock{width:120px;height:120px;border-radius:32px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.band .clock svg{width:64px;height:64px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band h2{margin-bottom:8px}
+.band p{margin:0;font-size:18px;opacity:.96}
+@media (max-width:640px){.band{grid-template-columns:1fr;text-align:center;padding:28px 22px}.band .clock{margin:0 auto;width:96px;height:96px}}
+
+/* faq */
+details{background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-weight:900;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--p)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 2px;color:var(--muted)}
+
+.final{color:#fff;text-align:center;background:radial-gradient(700px 400px at 50% 110%,#FF7AC8 0%,rgba(255,122,200,0) 70%),linear-gradient(155deg,#8A55FF,#4B1FC9);position:relative;overflow:hidden}
+.final h2{font-size:clamp(34px,5vw,58px)}
+.final .stores{justify-content:center;margin-top:24px}
+.final .ico{width:112px;height:112px;border-radius:26px;margin:0 auto 18px;box-shadow:0 16px 34px rgba(30,6,90,.45)}
+.final .rays{left:50%;right:auto;top:-55%;margin-left:-470px}
+
+@media (max-width:900px){
+  .hero{padding:84px 0 90px}
+  .hero>.wrap{grid-template-columns:1fr;gap:10px}
+  .stage{height:450px;order:2;margin-top:10px}
+  .phone{width:196px;border-radius:34px;padding:7px}
+  .phone img{border-radius:28px}
+  .phone.p1{margin-left:-34px}
+  .phone.p2{margin-left:-172px;top:52px}
+  .vendi{width:108px;left:0;bottom:0}
+  .pill{padding:8px 12px 8px 9px;border-radius:16px;gap:8px}
+  .pill img{width:26px}
+  .pill .big{font-size:20px}
+  .pill.a{right:0;top:38%}
+  .pill.c{left:0;top:0}
+  .pill.b{right:0;bottom:3%}
+}
+@media (max-width:400px){.stage{height:400px}.phone{width:170px}.phone.p1{margin-left:-24px}.phone.p2{margin-left:-148px}.vendi{width:92px}}
+.rain{left:48%}
+@media (max-width:900px){.rain{top:50%;left:0}}
+@media (prefers-reduced-motion:reduce){.rain{display:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="icon.png" alt=""><a href="./">Vendlings</a></div></header>
-<main><div class="wrap">
-<div class="card hero">
-  <img src="vendi.webp" alt="Vendi, das Maskottchen von Vendlings">
-  <div>
-    <h1>Dein Automaten-Imperium</h1>
-    <p>Starte mit einem einzigen Automaten auf dem Schulhof, tippe, verdiene, werte auf und stelle Betreuer ein. Zieh vom Bahnhof über Flughafen und Stadion bis ins nächtliche Tokio und sammle unterwegs Karten, Sterne und Event-Belohnungen. Deine Automaten verdienen auch weiter, wenn du nicht spielst.</p>
-    <p><em>Start with one vending machine, upgrade it, hire managers and grow an empire from a schoolyard to neon-lit Tokyo. Your machines keep earning while you're away.</em></p>
-    <a class="btn" href="support.html">Support</a>
+
+<header class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+  <div class="bar"><div class="wrap">
+    <img src="icon.png" alt=""><a class="name" href="./">Vendlings</a>
+    <nav><a href="#so-gehts" data-en="How it works">So geht's</a><a href="#welten" data-en="Worlds">Welten</a><a href="#extras" data-en="Extras">Extras</a><a href="support.html">Support</a>
+      <button class="lang" id="lang" type="button" aria-label="Sprache wechseln / Switch language">EN</button></nav>
+  </div></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker" data-en="Idle tycoon · iPhone &amp; Android">Idle-Spiel · iPhone &amp; Android</span>
+      <h1 data-en="Build your<span class=&quot;y&quot;>vending empire</span>">Baue dein<span class="y">Automaten-Imperium</span></h1>
+      <p class="sub" data-en="Start with a single snack machine in a schoolyard. Tap, collect, upgrade, hire managers and move on, all the way to neon-lit Tokyo. Your machines keep earning even while you're away.">Starte mit einem einzigen Snack-Automaten auf dem Schulhof. Tippe, kassiere, werte auf, stell Betreuer ein und zieh weiter, bis ins neonbunte Tokio. Deine Automaten verdienen auch, wenn du gerade nicht spielst.</p>
+      <div class="stores">
+        <a class="badge soon" aria-disabled="true"><img src="../img/badges/app-store-de.svg" alt="App Store" height="52"><span class="wait" data-en="Coming soon">Bald verfügbar</span></a>
+        <a class="badge soon" aria-disabled="true"><img src="../img/badges/google-play-de.svg" alt="Google Play" height="52"><span class="wait" data-en="Coming soon">Bald verfügbar</span></a>
+      </div>
+      <p class="note" data-en="Free to play · plays offline · no account">Kostenlos spielbar · läuft offline · ohne Konto</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone p2"><img data-src="{l}-raw-3-tokio" src="img/de-raw-3-tokio.webp" alt="" width="560" height="1214"></div>
+      <div class="phone p1"><img data-src="{l}-raw-1-imperium" src="img/de-raw-1-imperium.webp" alt="" width="560" height="1214"></div>
+      <img class="vendi" src="img/vendi-1.webp" alt="" width="256" height="256">
+      <div class="pill c"><img src="img/i-bolt.webp" alt="" width="87" height="128"><span data-en="Milestone ×2">Meilenstein ×2</span></div>
+      <div class="pill a"><img src="img/i-coin.webp" alt="" width="115" height="128"><div><span class="big" id="count">740 Mrd</span><small data-en="+2.2 trillion per second">+2,2 Brd pro Sekunde</small></div></div>
+      <div class="pill b"><img src="img/i-cash.webp" alt="" width="129" height="128"><div><span class="big" data-en="960B">960 Mrd</span><small data-en="earned while you were away">verdient, während du weg warst</small></div></div>
+    </div>
   </div>
-</div>
-<p style="margin-top:22px">Bald im App Store und bei Google Play. <em>Coming soon to the App Store and Google Play.</em></p>
-</div></main>
-<footer><div class="wrap"><a href="./">Start</a><a href="support.html">Support</a><a href="datenschutz.html">Datenschutz</a><a href="privacy.html">Privacy</a><a href="/impressum.html">Impressum</a><br>Vendlings ist ein Spiel von <a href="/">Offlino</a> · © 2026 Lennart Wilhelm Brettar</div></footer>
-</body></html>
+  <svg class="hills" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0 480 70 720 36 C 960 4 1200 64 1440 30 L1440 70 L0 70 Z"/></svg>
+</header>
+
+<div class="facts"><div class="wrap"><div class="row">
+  <div class="fact" style="--c:#7B4DFF"><b>2</b><span data-en="worlds">Welten</span></div>
+  <div class="fact" style="--c:#FF8A1F"><b>16</b><span data-en="locations">Standorte</span></div>
+  <div class="fact" style="--c:#F0478F"><b>100+</b><span data-en="vending machines">Automaten</span></div>
+  <div class="fact" style="--c:#22B868"><b data-en="3 days">3 Tage</b><span data-en="per event">pro Event</span></div>
+  <div class="fact" style="--c:#2F8BFF"><b>0</b><span data-en="accounts needed">Konto nötig</span></div>
+</div></div></div>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="Here's what it looks like">So sieht's aus</h2>
+    <p class="lead" data-en="Bright colours, coin showers and numbers that keep getting bigger. Every upgrade feels like a little win.">Strahlende Farben, Münzregen und Zahlen, die immer größer werden. Jedes Aufwerten fühlt sich an wie ein kleiner Sieg.</p>
+    <div class="shots">
+      <img data-src="{l}-1-imperium" src="img/de-1-imperium.webp" alt="Baue dein Automaten-Imperium" data-alt="Build your vending empire" loading="lazy" width="560" height="1216">
+      <img data-src="{l}-2-offline" src="img/de-2-offline.webp" alt="Verdiene auch offline" data-alt="Earn while you're away" loading="lazy" width="560" height="1216">
+      <img data-src="{l}-3-tokio" src="img/de-3-tokio.webp" alt="Ab nach Tokio" data-alt="Off to Tokyo" loading="lazy" width="560" height="1216">
+      <img data-src="{l}-4-verbessern" src="img/de-4-verbessern.webp" alt="Hunderte Upgrades" data-alt="Hundreds of upgrades" loading="lazy" width="560" height="1216">
+      <img data-src="{l}-5-event" src="img/de-5-event.webp" alt="3-Tage-Events" data-alt="3-day events" loading="lazy" width="560" height="1216">
+      <img data-src="{l}-6-sammelbuch" src="img/de-6-sammelbuch.webp" alt="Sammle alle Karten" data-alt="Collect every card" loading="lazy" width="560" height="1216">
+    </div>
+  </div>
+</section>
+
+<section id="so-gehts" style="padding-top:20px">
+  <div class="wrap">
+    <h2 data-en="From one machine to an empire">Von einem Automaten zum Imperium</h2>
+    <p class="lead" data-en="Easy to start, hard to put down. Vendi, your mascot, shows you the ropes.">Leicht reinzukommen, schwer wieder aufzuhören. Dein Maskottchen Vendi zeigt dir am Anfang, wie alles läuft.</p>
+    <div class="steps">
+      <div class="step" style="--c:#FF8A1F"><img class="art" src="img/i-coin.webp" alt="" width="115" height="128"><h3 data-en="Tap &amp; collect">Tippen &amp; kassieren</h3><p data-en="Tap your machines, scoop up the cash stacks and watch the coins roll in.">Tippe deine Automaten an, sammle die Geldstapel ein und sieh zu, wie die Münzen fließen.</p></div>
+      <div class="step" style="--c:#7B4DFF"><img class="art" src="img/i-wrench.webp" alt="" width="112" height="128" onerror="this.remove()"><h3 data-en="Upgrade &amp; hire">Aufwerten &amp; einstellen</h3><p data-en="Every level earns more, milestones double your speed. Managers keep everything running on its own.">Jede Stufe bringt mehr, Meilensteine verdoppeln das Tempo. Betreuer halten alles von allein am Laufen.</p></div>
+      <div class="step" style="--c:#F0478F"><img class="art" src="img/i-star.webp" alt="" width="120" height="128"><h3 data-en="Move &amp; grow">Umziehen &amp; wachsen</h3><p data-en="Reached your goal? Move to a bigger location and earn stars that boost you forever.">Ziel erreicht? Zieh an einen größeren Standort und sammle Sterne, die dich für immer stärker machen.</p></div>
+    </div>
+  </div>
+  <div class="parade" aria-hidden="true"><div class="track" id="parade"></div></div>
+</section>
+
+<section id="welten" class="alt">
+  <div class="wrap">
+    <h2 data-en="Two worlds, endless events">Zwei Welten, immer neue Events</h2>
+    <p class="lead" data-en="Each world has its own locations, machines and music. And every few days, a new event comes to town.">Jede Welt hat eigene Standorte, Automaten und Musik. Und alle paar Tage kommt ein neues Event in die Stadt.</p>
+    <div class="worlds">
+      <div class="world" style="--c:#FF8A1F"><img class="bg" src="img/bg-schule.webp" alt="" loading="lazy" width="720" height="1273">
+        <div class="ms"><img src="img/m-snacks.webp" alt="" loading="lazy"><img src="img/m-coffee.webp" alt="" loading="lazy"><img src="img/m-pizza.webp" alt="" loading="lazy"></div>
+        <span class="chip" data-en="World 1">Welt 1</span><h3 data-en="City">Stadt</h3><p data-en="From the schoolyard to the train station, gym, office, airport, theme park and stadium.">Vom Schulhof über Bahnhof, Fitnessstudio, Büro und Flughafen bis zu Freizeitpark und Stadion.</p></div>
+      <div class="world" style="--c:#F0478F"><img class="bg" src="img/bg-t-kreuzung.webp" alt="" loading="lazy" width="720" height="1273">
+        <div class="ms"><img src="img/t-bubbletea.webp" alt="" loading="lazy"><img src="img/t-takoyaki.webp" alt="" loading="lazy"><img src="img/t-onigiri.webp" alt="" loading="lazy"></div>
+        <span class="chip" data-en="World 2">Welt 2</span><h3 data-en="Tokyo by night">Tokio bei Nacht</h3><p data-en="Lantern alleys, neon crossing, temple festival, cherry blossom park and more.">Laternen-Gassen, Neon-Kreuzung, Tempelfest, Kirschblütenpark und mehr.</p></div>
+      <div class="world ev" style="--c:#22B868"><img class="bg" src="img/bg-wintermarkt.webp" alt="" loading="lazy" width="720" height="1273">
+        <div class="ms"><img src="img/w-punsch.webp" alt="" loading="lazy"><img src="img/w-lebkuchen.webp" alt="" loading="lazy"><img src="img/w-maronen.webp" alt="" loading="lazy"></div>
+        <span class="chip" data-en="3-day event">3-Tage-Event</span><h3 data-en="Winter Market">Winter-Markt</h3><p data-en="Limited events with their own machines and rewards that stay with you.">Zeitlich begrenzte Events mit eigenen Automaten und Belohnungen, die bleiben.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-en="Something new every day">Jeden Tag etwas Neues</h2>
+    <p class="lead" data-en="Plenty to discover between your first coin and your first trillion.">Zwischen der ersten Münze und der ersten Billion gibt es eine Menge zu entdecken.</p>
+    <div class="feat">
+      <div class="fcard" style="--c:#7B4DFF"><div class="ic"><img src="img/i-trophy.webp" alt=""></div><h3 data-en="Collection book">Sammelbuch</h3><p data-en="Earn bronze, silver and gold cards for every machine. Each full page gives a permanent bonus.">Sammle Bronze-, Silber- und Gold-Karten für jeden Automaten. Jede volle Seite gibt einen Bonus für immer.</p></div>
+      <div class="fcard" style="--c:#FF8A1F"><div class="ic"><img src="img/i-gift.webp" alt=""></div><h3 data-en="Daily goals &amp; streak">Tagesziele &amp; Serie</h3><p data-en="Three goals a day and a streak with rewards that grow the longer you keep it going.">Drei Ziele am Tag und eine Serie mit Belohnungen, die wachsen, je länger du dabei bleibst.</p></div>
+      <div class="fcard" style="--c:#F0478F"><div class="ic"><img src="img/i-bolt.webp" alt=""></div><h3 data-en="Boosts">Boosts</h3><p data-en="Double income or a 5× rush whenever you want it. Always optional.">Doppelte Einnahmen oder 5× Rausch, wann immer du willst. Immer freiwillig.</p></div>
+      <div class="fcard" style="--c:#22B868"><div class="ic"><img src="img/i-cash.webp" alt=""></div><h3 data-en="Flying money bag">Fliegender Geldsack</h3><p data-en="Every few minutes a money bag flies by. Tap it as fast as you can!">Alle paar Minuten fliegt ein Geldsack vorbei. Tipp so schnell du kannst!</p></div>
+      <div class="fcard" style="--c:#2F8BFF"><div class="ic"><img src="img/i-gem.webp" alt=""></div><h3 data-en="Master mode">Meister-Modus</h3><p data-en="Played through? Start again stronger and unlock gold, neon, rainbow and diamond pedestals.">Durchgespielt? Starte stärker neu und schalte Gold-, Neon-, Regenbogen- und Diamant-Sockel frei.</p></div>
+      <div class="fcard" style="--c:#FFB020"><div class="ic"><img src="img/i-snow.webp" alt=""></div><h3 data-en="Music for every world">Musik für jede Welt</h3><p data-en="Its own soundtrack for the city, Tokyo and every event, plus satisfying sounds for every upgrade.">Eigener Soundtrack für Stadt, Tokio und Events, dazu satte Sounds bei jedem Upgrade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" style="padding-top:70px">
+  <div class="wrap split">
+    <div>
+      <h2 data-en="Made to feel good">Gemacht, damit es sich gut anfühlt</h2>
+      <p class="lead" data-en="Short sessions on the bus or a long evening on the couch: both work.">Kurz in der Bahn oder ein langer Abend auf dem Sofa: beides passt.</p>
+      <ul>
+        <li data-en="Never wait for an animation, everything reacts instantly">Nie auf eine Animation warten, alles reagiert sofort</li>
+        <li data-en="Plays fully offline, no account, no sign-up">Läuft komplett offline, ohne Konto und Anmeldung</li>
+        <li data-en="Your machines keep earning while your phone is in your pocket">Deine Automaten verdienen weiter, während das Handy in der Tasche ist</li>
+        <li data-en="Home screen widgets show when your till is full">Widgets auf dem Homescreen zeigen, wann die Kasse voll ist</li>
+        <li data-en="German and English, light and dark mode">Deutsch und Englisch, hell und dunkel</li>
+      </ul>
+    </div>
+    <div class="ph">
+      <img data-src="{l}-raw-5-event" src="img/de-raw-5-event.webp" alt="" loading="lazy" width="560" height="1214">
+      <img data-src="{l}-raw-2-offline" src="img/de-raw-2-offline.webp" alt="" loading="lazy" width="560" height="1214">
+    </div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="wrap">
+    <h2 data-en="Free to play, fair to play">Kostenlos und fair</h2>
+    <p class="lead" data-en="You can reach everything without paying. Extras are optional and paid through Apple or Google.">Alles ist ohne Geld erreichbar. Extras sind freiwillig und laufen über Apple bzw. Google.</p>
+    <div class="shop">
+      <div class="item"><h3 data-en="Free">Gratis</h3><div class="amt">0 €</div><p data-en="The full game with all worlds and events. Ads at breaks, videos only if you want them.">Das ganze Spiel mit allen Welten und Events. Werbung in Pausen, Videos nur, wenn du willst.</p></div>
+      <div class="item"><h3 data-en="No Ads">Werbefrei</h3><div class="amt" data-en="once">einmalig</div><p data-en="No more ads at breaks. Reward videos stay optional.">Keine Werbung mehr in Spielpausen. Belohnungsvideos bleiben freiwillig.</p></div>
+      <div class="item best"><span class="tag" data-en="Best value">Am meisten drin</span><h3>VIP</h3><div class="amt" data-en="once">einmalig</div><p data-en="No ads plus every boost without watching a video.">Werbefrei und dazu alle Boosts ohne Video.</p></div>
+      <div class="item"><h3 data-en="Event Pass">Event-Pass</h3><div class="amt" data-en="per event">pro Event</div><p data-en="Double 2× boost time and a golden shine under your machines for the running event.">Doppelte 2×-Laufzeit und goldener Glanz unter deinen Automaten im laufenden Event.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div class="clock" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M4 4l3 3"/></svg></div>
+      <div>
+        <h2 data-en="Fair for everyone">Fair für alle</h2>
+        <p data-en="Offline earnings count the time that has really passed, not your phone's clock. Changing the clock gets you nothing, so the game stays fair for everyone.">Offline-Einnahmen zählen die Zeit, die wirklich vergangen ist, nicht die Uhr deines Handys. Uhr verstellen bringt nichts, so bleibt das Spiel für alle fair.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fragen" style="padding-top:10px">
+  <div class="wrap" style="max-width:820px">
+    <h2 data-en="Frequently asked questions">Häufige Fragen</h2>
+    <details><summary data-en="Do I need internet?">Brauche ich Internet?</summary><p data-en="No. Vendlings plays offline. Only ad videos and purchases need a connection for a moment.">Nein. Vendlings läuft offline. Nur Werbevideos und Käufe brauchen kurz eine Verbindung.</p></details>
+    <details><summary data-en="Do my machines really earn while I'm away?">Verdienen meine Automaten wirklich, wenn ich weg bin?</summary><p data-en="Yes. Machines with a manager keep earning. When you come back, your profits are waiting, and you can double them with a video if you like.">Ja. Automaten mit Betreuer verdienen weiter. Wenn du zurückkommst, wartet dein Gewinn schon, auf Wunsch per Video verdoppelt.</p></details>
+    <details><summary data-en="Can I play without paying?">Kann ich ohne Geld alles spielen?</summary><p data-en="Yes. All worlds, locations and events are free. Purchases only remove ads or make boosts more comfortable.">Ja. Alle Welten, Standorte und Events sind gratis. Käufe nehmen nur Werbung weg oder machen Boosts bequemer.</p></details>
+    <details><summary data-en="Is Vendlings for kids?">Ist Vendlings ein Kinderspiel?</summary><p data-en="It's made for all ages, but not aimed at children. The store age rating is 13+.">Es ist für alle Altersgruppen gemacht, aber nicht auf Kinder ausgerichtet. Die Altersfreigabe im Store ist ab 13.</p></details>
+    <details><summary data-en="Found a bug or have an idea?">Fehler gefunden oder eine Idee?</summary><p data-en="Write to <a href=&quot;mailto:support@offlino.eu?subject=Vendlings&quot;>support@offlino.eu</a> with the subject &quot;Vendlings&quot;. We read every message.">Schreib uns an <a href="mailto:support@offlino.eu?subject=Vendlings">support@offlino.eu</a> mit dem Betreff „Vendlings“. Wir lesen jede Nachricht.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <img class="ico" src="icon.png" alt="" width="112" height="112" loading="lazy">
+    <h2 data-en="Your first machine is waiting">Dein erster Automat wartet</h2>
+    <p style="font-size:19px;margin:0" data-en="Vendlings is coming soon for iPhone and Android.">Vendlings kommt bald für iPhone und Android.</p>
+    <div class="stores">
+      <a class="badge soon" aria-disabled="true"><img src="../img/badges/app-store-de.svg" alt="App Store" height="52"><span class="wait" data-en="Coming soon">Bald verfügbar</span></a>
+      <a class="badge soon" aria-disabled="true"><img src="../img/badges/google-play-de.svg" alt="Google Play" height="52"><span class="wait" data-en="Coming soon">Bald verfügbar</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a href="./" data-en="Home">Start</a><a href="support.html">Support</a><a href="datenschutz.html" data-href-en="privacy.html" data-en="Privacy">Datenschutz</a><a href="/impressum.html" data-en="Legal notice">Impressum</a><br><span data-en="Vendlings is a game by <a href=&quot;/&quot;>Offlino</a>">Vendlings ist ein Spiel von <a href="/">Offlino</a></span> · © 2026 Lennart Wilhelm Brettar</div></footer>
+
+<script>
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Automaten-Parade (zweimal hintereinander für endloses Laufband)
+  var ms = ['m-snacks','m-coffee','t-bubbletea','m-icecream','w-punsch','t-takoyaki','m-pizza','m-gacha','t-onigiri','m-drinks','w-lebkuchen','t-matcha','m-ramen','t-figuren','m-flowers','t-gluecks','m-toys','w-zuckerwatte','m-tech','t-schirm'];
+  var tr = document.getElementById('parade'), h = '';
+  for (var r = 0; r < 2; r++) ms.forEach(function (m) { h += '<img src="img/' + m + '.webp" alt="" loading="lazy">'; });
+  tr.innerHTML = h;
+  // Münzregen
+  if (!calm) {
+    var rain = document.getElementById('rain');
+    for (var i = 0; i < 10; i++) {
+      var c = document.createElement('img'); c.src = 'img/i-coin.webp'; c.alt = '';
+      c.style.left = (Math.random() * 100) + '%'; c.style.width = (22 + Math.random() * 22) + 'px';
+      c.style.animationDuration = (7 + Math.random() * 7) + 's'; c.style.animationDelay = (-Math.random() * 14) + 's';
+      c.style.opacity = (.75 + Math.random() * .25).toFixed(2);
+      rain.appendChild(c);
+    }
+  }
+  // Kontostand zählt hoch
+  var el = document.getElementById('count'), v = 740e9, rate = 2.2e12, last = performance.now();
+  function fmt(x) {
+    var en = document.documentElement.lang === 'en';
+    var u = en ? [[1e15,'Qa'],[1e12,'T'],[1e9,'B']] : [[1e15,' Brd'],[1e12,' Bio'],[1e9,' Mrd']];
+    for (var k = 0; k < u.length; k++) if (x >= u[k][0]) { var n = x / u[k][0]; return n.toLocaleString(en ? 'en-US' : 'de-DE', { maximumFractionDigits: n < 100 ? 2 : 0, minimumFractionDigits: n < 100 ? 2 : 0 }) + u[k][1]; }
+    return Math.floor(x).toLocaleString(en ? 'en-US' : 'de-DE');
+  }
+  function tick(t) { v += rate * (t - last) / 1000 / 40; last = t; if (v > 9e14) v = 740e9; el.textContent = fmt(v); requestAnimationFrame(tick); }
+  if (!calm) requestAnimationFrame(tick);
+
+  // Sprache
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function (n) { n.setAttribute('data-de', n.innerHTML); });
+  var imgs = document.querySelectorAll('img[data-src]');
+  imgs.forEach(function (i) { if (i.alt) i.setAttribute('data-de-alt', i.alt); });
+  var btn = document.getElementById('lang');
+  function set(l) {
+    document.documentElement.lang = l;
+    nodes.forEach(function (n) { n.innerHTML = n.getAttribute(l === 'en' ? 'data-en' : 'data-de'); });
+    imgs.forEach(function (i) {
+      i.src = 'img/' + i.getAttribute('data-src').replace('{l}', l) + '.webp';
+      if (i.getAttribute('data-alt')) i.alt = i.getAttribute(l === 'en' ? 'data-alt' : 'data-de-alt');
+    });
+    document.querySelectorAll('[data-href-en]').forEach(function (a) {
+      if (!a.getAttribute('data-href-de')) a.setAttribute('data-href-de', a.getAttribute('href'));
+      a.setAttribute('href', a.getAttribute(l === 'en' ? 'data-href-en' : 'data-href-de'));
+    });
+    document.title = l === 'en' ? 'Vendlings – Idle Vending Tycoon' : 'Vendlings – Idle-Automaten-Imperium';
+    btn.textContent = l === 'en' ? 'DE' : 'EN';
+    el.textContent = fmt(v);
+    try { localStorage.setItem('vendlings-lang', l); } catch (e) {}
+  }
+  var q = (location.search.match(/lang=(de|en)/) || [])[1], saved = null;
+  try { saved = localStorage.getItem('vendlings-lang'); } catch (e) {}
+  var l = q || saved || (/^de\b/i.test(navigator.language || 'de') ? 'de' : 'en');
+  if (l === 'en') set('en');
+  btn.addEventListener('click', function () { set(document.documentElement.lang === 'en' ? 'de' : 'en'); });
+})();
+</script>
+</body>
+</html>

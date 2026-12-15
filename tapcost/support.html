@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support – Tapcost</title>
+<meta name="description" content="Hilfe und Kontakt für Tapcost.">
+<link rel="icon" href="favicon.png">
+<meta name="color-scheme" content="light dark">
+<style>
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url(jakarta.woff2) format("woff2-variations")}
+:root{--v:#6C5CF5;--v2:#4A3BD8;--mint:#2FD9A0;--text:#14162B;--muted:#5A5D72;--bg:#F4F3FA;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Jakarta,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(140deg,#7B6CFF,var(--v2));color:#fff;padding:24px 20px 30px}
+header .wrap{display:flex;align-items:center;gap:14px}
+header img{width:54px;height:54px;border-radius:14px;box-shadow:0 8px 20px rgba(20,10,80,.3)}
+header a{color:#fff;text-decoration:none;font-size:27px;font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:760px;margin:0 auto}
+main{padding:28px 20px 40px}
+h1{font-size:32px;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+h2{font-size:20px;margin:30px 0 8px;font-weight:800}
+p,li{font-size:16px}
+a{color:#4A3BD8}
+em{color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 6px 24px rgba(74,59,216,.08)}
+.hero{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.hero>div:not(.ring){flex:1;min-width:250px}
+.ring{width:170px;height:170px;min-width:170px;border-radius:50%;background:conic-gradient(#FF6B3D 0 72%,rgba(255,107,61,.18) 0);display:flex;align-items:center;justify-content:center;flex:0 0 170px;margin:0 auto}
+.ring span{width:136px;height:136px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:30px;letter-spacing:-.02em}
+.ring small{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:22px}
+.feat div{background:var(--card);border-radius:18px;padding:16px}
+.feat b{display:block;margin-bottom:4px}
+.btn{display:inline-block;padding:12px 18px;border-radius:16px;background:var(--v);color:#fff;font-weight:800;text-decoration:none;margin:8px 8px 0 0}
+.mail{font-size:20px;font-weight:800}
+footer{padding:22px 20px 40px;font-size:14px;color:var(--muted)}
+footer a{margin-right:14px}
+@media (prefers-color-scheme:dark){:root{--text:#F2F2F7;--muted:#A0A3B8;--bg:#0E0F1C;--card:#1A1B2E}a{color:#A99DFF}.card,.feat div{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="icon.png" alt=""><a href="./">Tapcost</a></div></header>
+<main><div class="wrap">
+<h1>Support</h1>
+<div class="card">
+  <p>Fragen, Fehler gefunden oder eine Idee für Tapcost? Schreib uns:<br><em>Questions, found a bug or have an idea? Write to us:</em></p>
+  <p class="mail"><a href="mailto:tapcost@offlino.eu?subject=Tapcost">tapcost@offlino.eu</a></p>
+  <p>Bitte nenne dein Gerät und die App-Version (Einstellungen, ganz unten). Wir antworten in der Regel innerhalb von 2 Werktagen.<br><em>Please mention your device and the app version (bottom of Settings). We usually reply within 2 business days.</em></p>
+</div>
+<h2>Häufige Fragen</h2>
+<p><strong>Wie wird „pro Nutzung“ berechnet?</strong><br>Bei Abos: alles, was du bisher gezahlt hast, geteilt durch deine Nutzungen. Bei Anschaffungen: Kaufpreis plus Extras, abzüglich eines möglichen Wiederverkaufswerts, geteilt durch die Nutzungen.</p>
+<p><strong>Ich habe Pro gekauft, die App zeigt es aber nicht.</strong><br>Öffne Einstellungen → Tapcost Pro → „Käufe wiederherstellen“. Du musst mit demselben Apple- bzw. Google-Konto angemeldet sein, mit dem du gekauft hast.</p>
+<p><strong>Wie kündige ich mein Pro-Abo?</strong><br>iPhone: Einstellungen → dein Name → Abonnements. Android: Play Store → Profil → Zahlungen und Abos → Abos. In Tapcost führt dich „Abo verwalten“ direkt dorthin.</p>
+<p><strong>Wie nehme ich meine Daten auf ein neues Handy mit?</strong><br>iPhone: Tapcost sichert automatisch in deiner iCloud. Auf einem neuen iPhone mit derselben Apple-ID ist nach der Installation alles wieder da. Android: Die automatische Sicherung deines Google-Kontos stellt die Daten beim Einrichten des neuen Handys wieder her.</p>
+<p><strong>Das Widget zeigt alte Zahlen.</strong><br>Öffne Tapcost einmal kurz – das Widget wird dann sofort aktualisiert.</p>
+<h2>FAQ (English)</h2>
+<p><strong>Pro missing?</strong> Settings → Tapcost Pro → “Restore purchases” while signed in with the same Apple or Google account.</p>
+<p><strong>Cancel Pro?</strong> iPhone: Settings → your name → Subscriptions. Android: Play Store → Profile → Payments &amp; subscriptions.</p>
+<p><strong>New phone?</strong> iPhone: everything comes back from your iCloud. Android: your Google account’s automatic backup restores it.</p>
+</div></main>
+<footer><div class="wrap"><a href="./">Start</a><a href="support.html">Support</a><a href="datenschutz.html">Datenschutz</a><a href="privacy.html">Privacy</a><a href="/impressum.html">Impressum</a><br>Tapcost ist eine App von <a href="/">Offlino</a> · © 2026 Lennart Wilhelm Brettar</div></footer>
+</body></html>
