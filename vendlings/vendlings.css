@@ -1,0 +1,74 @@
+/* Vendlings – gemeinsames Layout für Start- und Unterseiten */
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(../fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(../fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(../fonts/nunito-latin-900-normal.woff2) format("woff2")}
+:root{--p:#7B4DFF;--p2:#5A2FE0;--o:#FF8A1F;--text0:#1E1633;--text:#1E1633;--muted:#5E5674;--bg:#FFF6EC;--card:#fff;--line:#F2E7DA;
+  --shadow:0 6px 0 rgba(106,59,245,.10),0 18px 40px rgba(106,59,245,.10)}
+@media (prefers-color-scheme:dark){:root{--text:#F4EFFF;--muted:#B3A9CC;--bg:#120D24;--card:#211A3D;--line:#2E2650;--shadow:0 0 0 1px #2E2650}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:600 17px/1.55 Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--p2)}
+@media (prefers-color-scheme:dark){a{color:#C2AEFF}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:0 0 10px}
+.lead{font-size:19px;color:var(--muted);max-width:660px;margin:0 0 30px}
+section{padding:80px 0}
+
+/* Kopfleiste */
+.bar{position:absolute;inset:0 0 auto;z-index:5;padding:18px 0}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.bar img{width:46px;height:46px;border-radius:12px;box-shadow:0 6px 16px rgba(30,6,90,.35)}
+.bar .name{color:#fff;font-family:Fredoka,Nunito,sans-serif;font-weight:700;font-size:27px;text-decoration:none}
+.bar nav{margin-left:auto;display:flex;gap:20px;align-items:center}
+.bar nav a{color:#fff;text-decoration:none;font-weight:800;opacity:.94}
+.lang{border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font:900 14px Nunito,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+@media (max-width:700px){.bar nav a{display:none}}
+
+/* Store-Knöpfe */
+.stores{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.badge img{height:52px;width:auto}
+.badge.soon img{opacity:.6;filter:grayscale(1) brightness(1.4)}
+.badge .wait{font-weight:900;font-size:12.5px;color:#fff;opacity:.92}
+
+footer{padding:28px 0 46px;font-size:14px;color:var(--muted)}
+footer a{margin-right:16px}
+
+/* Unterseiten */
+.top{position:relative;overflow:hidden;color:#fff;padding:96px 0 70px;background:radial-gradient(600px 360px at 85% 20%,#FF7AC8 0%,rgba(255,122,200,0) 60%),linear-gradient(155deg,#8A55FF 0%,#6A3BF5 50%,#4B1FC9 100%)}
+.top .rays{position:absolute;right:-20%;top:-90%;width:760px;height:760px;opacity:.13;pointer-events:none;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#fff 0deg 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%)}
+.top .wrap{position:relative;max-width:860px}
+.top h1{font-size:clamp(36px,5.4vw,56px);line-height:1.04;margin:0 0 8px}
+.top p{margin:0;font-size:18px;opacity:.94;max-width:620px}
+.top .mascot{position:absolute;right:22px;bottom:-62px;width:130px;filter:drop-shadow(0 12px 18px rgba(30,6,90,.4))}
+.top .hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px}
+.top .hills path{fill:var(--bg)}
+@media (max-width:640px){.top .mascot{width:92px;bottom:-40px;right:12px}.top{padding:90px 0 60px}}
+main.doc{padding:34px 0 30px}
+main.doc .wrap{max-width:860px}
+.doc h2{font-size:24px;margin:34px 0 8px}
+.doc h3{font-size:19px;margin:22px 0 6px}
+.doc p,.doc li{font-size:16.5px}
+.doc em{color:var(--muted)}
+.box{background:var(--card);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow);margin-bottom:22px}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.mail{font-family:Fredoka,Nunito,sans-serif;font-size:24px;font-weight:700}
+.btn{display:inline-block;padding:12px 20px;border-radius:16px;background:var(--p);color:#fff!important;font-weight:900;text-decoration:none;box-shadow:0 4px 0 var(--p2);margin:6px 8px 0 0}
+.doc details{background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+.doc summary{cursor:pointer;font-weight:900;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.doc summary::-webkit-details-marker{display:none}
+.doc summary::after{content:"+";font-size:24px;line-height:1;color:var(--p)}
+.doc details[open] summary::after{content:"–"}
+.doc details p{margin:10px 0 2px;color:var(--muted)}
+.doc table{border-collapse:collapse;width:100%;font-size:15px}
+.doc th,.doc td{border-bottom:2px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.minibar{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
+.minibar a{color:#fff;font-weight:800;text-decoration:none;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:14.5px}
+.minibar a[aria-current]{background:#fff;color:var(--p2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
