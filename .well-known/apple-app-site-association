@@ -4,6 +4,10 @@
       {
         "appIDs": ["2BFF3HJ9ZG.eu.offlino.games"],
         "components": [{ "/": "/d/*", "comment": "Rätsel-Duell" }, { "/": "/d", "comment": "Rätsel-Duell" }]
+      },
+      {
+        "appIDs": ["2BFF3HJ9ZG.eu.offlino.partyrilla"],
+        "components": [{ "/": "/partyrilla/r/*", "comment": "Partyrilla-Einladung" }, { "/": "/partyrilla/r", "comment": "Partyrilla-Einladung" }]
       }
     ]
   }
