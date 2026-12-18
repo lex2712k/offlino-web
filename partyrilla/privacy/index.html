@@ -19,7 +19,7 @@
 <main><div class="wrap"><article class="doc">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Last updated: 17 December 2026. Applies to the app “Partyrilla” (iOS and Android) and the pages at offlino.eu/partyrilla. <a href="/partyrilla/datenschutz/" lang="de">Deutsche Fassung</a> (the German version prevails).</p>
+<p class="meta">Last updated: 18 December 2026. Applies to the app “Partyrilla” (iOS and Android) and the pages at offlino.eu/partyrilla. <a href="/partyrilla/datenschutz/" lang="de">Deutsche Fassung</a> (the German version prevails).</p>
 
 <h2>1. Controller</h2>
 <p>Lennart Wilhelm Brettar (Offlino)<br>Theodor-Körner-Straße 8<br>66125 Saarbrücken, Germany<br>Email: <a href="mailto:partyrilla@offlino.eu">partyrilla@offlino.eu</a>, Phone: +49 176 36574037</p>
@@ -30,7 +30,7 @@
 <li>Player names, groups and settings stay on your device.</li>
 <li>When you play online, your player name and game inputs pass through our game server (Cloudflare) – only for as long as the room exists.</li>
 <li>Anonymous usage statistics (TelemetryDeck, EU) help us improve the app. You can turn them off in the settings.</li>
-<li>Purchases are handled by Apple or Google and managed with RevenueCat. We never see payment details.</li>
+<li>Purchases are handled directly by Apple or Google. We never see payment details.</li>
 </ul>
 
 <h2>3. Storage on your device</h2>
@@ -39,17 +39,17 @@
 <h2>4. Online rooms</h2>
 <p>When you create or join an online room, our game server processes: the room code, the player name you enter for that room, your game inputs (e.g. bluff answers, guesses, votes), scores, a random session token (so you can rejoin after losing connection) and technically necessary connection data such as your IP address. Player names and answers are visible to everyone in the room.</p>
 <p>Free text goes through a word filter. The room and all inputs are deleted when the room ends, at the latest 24 hours after the last move. If you report an answer, we store only that answer, the question and the time (without player names) for up to 30 days to prevent abuse and improve the filter.</p>
-<p>If the host has Partyrilla Pro, the app sends the host’s anonymous purchaser ID (see section 6) to the server, which checks with RevenueCat whether Pro is active. The result is cached for at most 10 minutes.</p>
+<p>If the host has Partyrilla Pro, the app sends the host’s store receipt (see section 6) to the server, which checks whether Pro is active. The result is cached for at most 10 minutes; nothing else from it is stored.</p>
 <p>The servers are operated by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, as our processor. Processing may take place in the USA; Cloudflare is certified under the EU-US Data Privacy Framework. Legal basis: performance of the contract of use (Art. 6(1)(b) GDPR); for reports, our legitimate interest in safe play (Art. 6(1)(f) GDPR).</p>
 
 <h2>5. Anonymous usage statistics (TelemetryDeck)</h2>
 <p>The app sends anonymous usage statistics to TelemetryDeck GmbH, Germany (servers in the EU): which games were started, finished or quit (with duration, number of rounds and players), whether the paywall was shown and something was bought (product only), whether online rooms were created, joined or ended early, technical error codes, as well as app version, platform, OS version, language, region, screen size and time zone. No player names, answers, room codes, advertising ID or location data are sent.</p>
-<p>The identifier is a random number created only for Partyrilla and irreversibly hashed before sending. According to TelemetryDeck, IP addresses are not stored. RevenueCat forwards purchase events (product, price, country) to TelemetryDeck, linked only to this anonymous identifier. We cannot identify you.</p>
+<p>The identifier is a random number created only for Partyrilla and irreversibly hashed before sending. According to TelemetryDeck, IP addresses are not stored. When you buy something, the app only sends which product was bought, linked to this anonymous identifier. We cannot identify you.</p>
 <p>The purpose is to improve the app. Legal basis: our legitimate interest (Art. 6(1)(f) GDPR). You can turn this off at any time in the app under Settings → “Anonymous statistics”. More: <a href="https://telemetrydeck.com/privacy/">TelemetryDeck privacy</a>.</p>
 
-<h2>6. Purchases and subscriptions (Apple, Google, RevenueCat)</h2>
+<h2>6. Purchases and subscriptions (Apple, Google)</h2>
 <p>Purchases and subscriptions are processed by Apple (App Store) or Google (Google Play); their privacy policies apply. We never receive payment details.</p>
-<p>To unlock purchases we use RevenueCat, Inc., 1032 E Brandon Blvd #3003, Brandon, FL 33511, USA, as our processor. RevenueCat processes a random, anonymous purchaser ID, the stores’ receipts (product, time, term, price, currency, country), device type, OS and app version, and IP address, in order to verify purchases, unlock Pro, restore purchases and confirm the host’s Pro status in online rooms. Data is processed in the USA on the basis of the EU Standard Contractual Clauses. Legal basis: performance of the contract (Art. 6(1)(b) GDPR).</p>
+<p>The app checks purchases directly with Apple or Google. To confirm the host’s Pro status in online rooms, our game server (Cloudflare, see section 4) checks the store receipt: for Apple by verifying the receipt’s signature (product, term, app), for Google by querying the Google Play Developer API. We store neither the receipt nor a purchaser ID, only the result for at most 10 minutes. Legal basis: performance of the contract (Art. 6(1)(b) GDPR).</p>
 <p>You can cancel at any time in the subscription settings of your Apple or Google account.</p>
 
 <h2>7. Sharing</h2>
