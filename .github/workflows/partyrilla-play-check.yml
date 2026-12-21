@@ -1,0 +1,38 @@
+# Schaltet die Partyrilla-Werbung in Offlino (Android) automatisch ein, sobald Partyrilla bei Google Play öffentlich ist.
+# Offlino liest offlino.eu/flags.json beim Start (src/app/screens/PartyPromo.tsx). Kein App-Update nötig.
+# Die öffentliche Play-Seite liefert 404, solange die App nicht live ist, und 200, sobald sie es ist.
+name: Partyrilla Play-Check
+on:
+  schedule:
+    - cron: '17 * * * *'   # jede Stunde
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Play-Seite prüfen und Schalter setzen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q '"partyrillaAndroid": true' flags.json; then echo "Schalter ist schon an."; exit 0; fi
+          URL='https://play.google.com/store/apps/details?id=eu.offlino.partyrilla&hl=de&gl=DE'
+          live=0
+          for i in 1 2 3; do
+            code=$(curl -s -L -o page.html -w '%{http_code}' -m 30 -A 'Mozilla/5.0' "$URL" || echo 000)
+            echo "Versuch $i: HTTP $code"
+            if [ "$code" = 200 ] && grep -q 'eu.offlino.partyrilla' page.html; then live=$((live+1)); fi
+            sleep 20
+          done
+          rm -f page.html
+          if [ "$live" -lt 2 ]; then echo "Partyrilla ist noch nicht bei Google Play."; exit 0; fi
+          printf '{\n  "partyrillaAndroid": true\n}\n' > flags.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am 'Partyrilla ist bei Google Play: Werbung in Offlino (Android) an'
+          git push
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || true
+          echo "Schalter eingeschaltet."
