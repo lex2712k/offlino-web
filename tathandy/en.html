@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victim's Phone: Detective</title>
+<meta name="description" content="Search the victim's phone, prove the lies wrong and name the killer. A detective game for iPhone and Android, no subscription, no ads.">
+<link rel="canonical" href="https://offlino.eu/tathandy/en.html">
+<link rel="alternate" hreflang="en" href="https://offlino.eu/tathandy/en.html"><link rel="alternate" hreflang="de" href="https://offlino.eu/tathandy/">
+<meta property="og:title" content="Victim's Phone: Detective"><meta property="og:description" content="Search the victim's phone, prove the lies wrong and name the killer. A detective game for iPhone and Android, no subscription, no ads."><meta property="og:image" content="https://offlino.eu/tathandy/img/og-en.png">
+<meta name="theme-color" content="#0E2026"><meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="tathandy.css">
+</head>
+<body>
+<div class="hero"><div class="bg"></div><header class="top"><div class="wrap"><a href="en.html"><img src="icon.png" alt="" width="44" height="44"></a><a class="name" href="en.html">Victim's Phone</a><a class="lang" href="./" lang="de">Deutsch</a></div></header>
+<div class="wrap cols"><div>
+<h1>Everyone lies.<br>The phone doesn't.</h1>
+<p>Jonas Reuter is dead, and his phone is in your hands. Find out which of the four is telling the truth, and which one killed him.</p>
+<ul class="stores"><li>Coming to the App Store</li><li>Coming to Google Play</li></ul>
+</div>
+<div class="demo" id="demo"><div class="who" role="img" aria-label="Nina Reuter"><div class="stamp" id="stamp">Nina, his sister</div></div><div class="in">
+<p class="say"><span>“Jonas and I haven't been in touch since lunch on Sunday. No calls, no texts.”</span></p><p class="ask" id="ask">Which find proves her wrong?</p>
+<button type="button" data-ok="0"><small>Jonas's notes, 3 Oct</small>step 3 cellar stairs!!</button><button type="button" data-ok="1"><small>Nina, Mon 9 Nov, 19:02</small>did you see mum's face on sunday when you started on about the renovation 😂</button><button type="button" data-ok="0"><small>Mum, Fri 13 Nov, 8:41</small>Love, please pick up</button>
+<p class="reply" id="reply" aria-live="polite"></p></div></div>
+</div></div>
+<section><div class="wrap"><h2>How you investigate</h2><p class="lead">Detective Inspector Brandt sends you the victim's phone and the suspects' statements. The rest is up to you.</p>
+<div class="facts"><div><h3>Hold the evidence against the story</h3><p>Read chats, listen to voice messages, check photos, door logs and locations. When something doesn't fit what a suspect claims, the lie falls apart.</p></div><div><h3>Unlock what was hidden</h3><p>The code to the hidden chat is somewhere on the phone. You just have to work out what mattered to the victim.</p></div><div><h3>Name the killer, the motive and the proof</h3><p>Guessing isn't enough. If you see through the case early, you can make the charge right away.</p></div><div><h3>Play at your own pace</h3><p>No waiting, no ads, no subscription. Hints are free, and everything works offline.</p></div></div></div></section>
+<section class="cases"><div class="wrap"><h2>Seven cases, seven phones</h2><p class="lead">Each case takes 20 to 30 minutes and stands on its own.</p><ul class="list"><li><img src="img/c1-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>Last Orders</h3><p>A bar owner lies dead in his own cellar. His last message sounds like closing time.</p></div></li><li><img src="img/c2-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>Plot 17</h3><p>The chairman of an allotment club is found dead in his garden hut. Everyone says: charcoal grill, bad luck.</p></div></li><li><img src="img/c3-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>Class Reunion</h3><p>Twenty years since school. At half past two everyone is at the bar, and one of them is in the lake.</p></div></li><li><img src="img/c4-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>Room to Let</h3><p>A student falls from the balcony of her shared flat. The railing was loose. So are her flatmates' stories.</p></div></li><li><img src="img/c5-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>Five Stars</h3><p>The most hated food critic in town dies over dessert. On the bill: four suspects.</p></div></li><li><img src="img/c6-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>Storm Tide</h3><p>One island, no ferry, three people in the house. It has to be one of them.</p></div></li><li><img src="img/c7-wall.webp" alt="" loading="lazy" width="92" height="138"><div><h3>On Air</h3><p>She hunted killers on her podcast. Now she lies dead in her studio, and her dog is gone.</p></div></li></ul></div></section>
+<section><div class="wrap"><h2>Pay once, keep it</h2><p class="lead">The first case is completely free, from the first message to the confession.</p>
+<div class="price"><div><b>Free</b><span>Case 1, “Last Orders”</span></div><div><b>€2.99</b><span>per pack of two cases</span></div><div><b>€7.99</b><span>every case, future ones included</span></div></div></div></section>
+<script>
+(function(){var d=document.getElementById('demo'),r=document.getElementById('reply');
+d.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(d.classList.contains('lie'))return;
+if(b.dataset.ok==='1'){d.classList.add('lie');b.classList.add('yes');document.getElementById('stamp').textContent='A lie.';document.getElementById('ask').textContent='She texted him on Monday at 19:02.';r.textContent='“Okay. We texted, and on Thursday we had a fight.”';}
+else{b.classList.add('no');r.textContent='That doesn’t prove her wrong. Look for something Nina wrote to him after Sunday.';}})});
+new Image().src='img/c1-nina-x.webp';})();
+</script>
+<footer><div class="wrap"><nav><a href="en.html">Start</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="/impressum/">Legal notice</a></nav><p>All people, places and cases are fictional. © 2026 Lennart Wilhelm Brettar</p></div></footer>
+</body>
+</html>
