@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Partyrilla laden</title>
+<meta name="description" content="Über 10 Partyspiele in einer App. Für iPhone und Android.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Partyrilla">
+<meta property="og:title" content="Partyrilla – Über 10 Partyspiele für eure Runde">
+<meta property="og:description" content="Für iPhone und Android. Ohne Konto, ohne Werbung.">
+<meta property="og:url" content="https://offlino.eu/partyrilla/app/">
+<meta property="og:image" content="https://offlino.eu/partyrilla/og/de/seite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/partyrilla/img/icon.png">
+<style>
+@font-face{font-family:Anton;font-display:swap;src:url(/partyrilla/anton.woff2) format("woff2")}
+@font-face{font-family:Grotesk;font-weight:500;font-display:swap;src:url(/partyrilla/grotesk-500.woff2) format("woff2")}
+@font-face{font-family:Grotesk;font-weight:700;font-display:swap;src:url(/partyrilla/grotesk-700.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#121110;color:#f3efe6;font:500 17px/1.5 Grotesk,system-ui,sans-serif;text-align:center;padding:24px}
+.icon{width:104px;height:104px;border-radius:24px}
+h1{font:400 44px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+h1 b{font-weight:400;color:#d7ff3d}
+p{max-width:340px;margin:0;color:#a8a398}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:8px}
+.stores img{display:block;height:54px;width:auto}
+.btn{color:#121110;background:#d7ff3d;font-size:18px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:14px}
+a:focus-visible{outline:3px solid #d7ff3d;outline-offset:4px;border-radius:8px}
+</style>
+</head>
+<body>
+<img class="icon" src="/partyrilla/presse/icon-play-512.png" alt="">
+<h1>Party<b>rilla</b></h1>
+<p id="hint">Öffne diesen Link am Handy oder wähle hier deinen Store.</p>
+<div class="stores">
+<a id="ios" href="https://apps.apple.com/app/id6848997010"><img src="/img/badges/app-store-de.svg" alt="Im App Store laden"></a>
+<a id="android" href="https://play.google.com/store/apps/details?id=eu.offlino.partyrilla"><img src="/img/badges/google-play-de.svg" alt="Bei Google Play herunterladen"></a>
+</div>
+<script>
+/* Lade-Link: iPhone/iPad → App Store, Android → Google Play, Computer → bleibt hier mit beiden Stores.
+   Gegenstück zum Bewerten: /partyrilla/bewerten/ */
+(function () {
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var ios = document.getElementById('ios'), android = document.getElementById('android'), hint = document.getElementById('hint');
+  var de = /^de/i.test(navigator.language || 'de');
+  if (!de) {
+    document.documentElement.lang = 'en';
+    document.title = 'Get Partyrilla';
+    hint.textContent = 'Open this link on your phone or pick your store here.';
+    // Die Badge-Bilder gibt es nur auf Deutsch, deshalb hier Knöpfe mit Text.
+    ios.textContent = 'App Store'; ios.className = 'btn';
+    android.textContent = 'Google Play'; android.className = 'btn';
+  }
+  if (isAndroid || isIOS) {
+    hint.textContent = de ? 'Der Store öffnet sich gleich. Falls nicht, tippe hier:' : 'The store is about to open. If not, tap here:';
+    location.replace((isAndroid ? android : ios).href);
+  }
+})();
+</script>
+</body>
+</html>
