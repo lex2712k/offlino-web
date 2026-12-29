@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Erzeugt mit lexaro-baukasten/tools/web/store-seiten.mjs -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Vendlings bewerten</title>
+<meta name="description" content="Baue dein Automaten-Imperium, vom Schulhof bis nach Tokio.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vendlings">
+<meta property="og:title" content="Vendlings bewerten">
+<meta property="og:description" content="Baue dein Automaten-Imperium, vom Schulhof bis nach Tokio.">
+<meta property="og:url" content="https://offlino.eu/vendlings/bewerten/">
+<meta property="og:image" content="https://offlino.eu/vendlings/img/de-1-imperium.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5A2FE0">
+<link rel="icon" href="/vendlings/icon.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(/fonts/nunito-latin-600-normal.woff2) format("woff2")}
+h1,.btn{font-family:Fredoka,Nunito,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#5A2FE0;color:#ffffff;font:500 17px/1.5 Nunito,system-ui,sans-serif;text-align:center;padding:24px}
+.icon{width:104px;height:104px;border-radius:24px}
+h1{font-size:clamp(28px,8vw,38px);line-height:1.1;font-weight:700;margin:0;max-width:440px;text-wrap:balance}
+p{max-width:360px;margin:0;text-wrap:balance}
+p:empty{display:none}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.btn{color:#1E1633;background:#FFD15C;font-size:18px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:14px}
+a:focus-visible{outline:3px solid #ffffff;outline-offset:4px}
+</style>
+</head>
+<body>
+<img class="icon" src="/vendlings/icon.png" alt="">
+<h1 id="h">Danke, dass du Vendlings bewertest!</h1>
+<p id="zeile"></p>
+<p id="hint">Öffne diesen Link am Handy oder wähle hier deinen Store.</p>
+<div class="stores">
+<a class="btn" id="ios" href="https://apps.apple.com/app/id6847044130?action=write-review">Im App Store bewerten</a>
+<a class="btn" id="android" href="https://play.google.com/store/apps/details?id=eu.offlino.vendlings">Bei Google Play bewerten</a>
+</div>
+<script>
+(function () {
+  var T = {"de":{"titel":"Vendlings bewerten","h":"Danke, dass du Vendlings bewertest!","hint":"Öffne diesen Link am Handy oder wähle hier deinen Store.","los":"Der Store öffnet sich gleich. Falls nicht, tippe hier:","losAndroid":"Im Play Store etwas nach unten scrollen und Sterne antippen.","ios":"Im App Store bewerten","android":"Bei Google Play bewerten","zeile":""},"en":{"titel":"Rate Vendlings","h":"Thanks for rating Vendlings!","hint":"Open this link on your phone or pick your store here.","los":"The store is about to open. If not, tap here:","losAndroid":"In the Play Store, scroll down a little and tap the stars.","ios":"Rate on the App Store","android":"Rate on Google Play","zeile":""}};
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var lang = /^de/i.test(navigator.language || 'de') ? 'de' : 'en', t = T[lang];
+  var el = function (id) { return document.getElementById(id); };
+  var ios = el('ios'), android = el('android');
+  document.documentElement.lang = lang;
+  document.title = t.titel;
+  el('h').textContent = t.h;
+  el('zeile').textContent = t.zeile;
+  el('hint').textContent = t.hint;
+  if (ios) ios.textContent = t.ios;
+  if (android) android.textContent = t.android;
+  var ziel = isAndroid ? android : isIOS ? ios : null;
+  if (ziel) {
+    el('hint').textContent = (isAndroid && t.losAndroid) || t.los;
+    location.replace(ziel.href);
+  }
+})();
+</script>
+</body>
+</html>
