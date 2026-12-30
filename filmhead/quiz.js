@@ -33,3 +33,12 @@
   addEventListener('resize', () => hero.style.setProperty('--cut', `${film.offsetTop - hero.offsetTop}px`));
   show(false);
 })();
+// The bar at the top: its strip shows the film of the quiz, the short store button appears once the two long ones are gone.
+(() => {
+  const top = document.querySelector('.top'), film = document.getElementById('film'), row = document.getElementById('laden');
+  const colours = () => top.style.setProperty('--bands', film.style.background);
+  new MutationObserver(colours).observe(film, { attributes: true, attributeFilter: ['style'] });
+  const measure = () => top.classList.toggle('fest', scrollY > 0 && (row.offsetParent ? row.getBoundingClientRect().bottom : film.getBoundingClientRect().top) < top.offsetHeight);
+  addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure);
+  colours(); measure();
+})();

@@ -1,0 +1,36 @@
+/* Nur für die Startseiten index.html und en.html, ergänzt filmhead.css. */
+body{overflow-x:clip}
+/* 1 und 2: Store-Knöpfe sofort sichtbar, Leiste bleibt stehen */
+.top{position:sticky;top:0;z-index:10;background:#000}.top .wrap{gap:10px;padding-block:10px}.top .name{margin-right:auto}
+.top::after{content:"";display:block;height:5px;background:var(--bands);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,.9,.2,1)}.top.fest::after{transform:none}.top{margin-bottom:-5px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:99px;background:#fff;color:#000;font-weight:750;font-size:16px;line-height:1.2;text-decoration:none;white-space:nowrap}.go:active{transform:scale(.97)}
+.top .kurz{display:none}.hero .laden{display:none}
+.intro{padding-bottom:70px}.intro p{margin-bottom:0}
+/* 3: jedes Spiel zeigt sich selbst, in den Farben aus der App */
+.tiles{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.t{border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--g,#1f1f25);color:var(--i,#fff);position:relative}
+.t .d{height:168px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 16px 0}
+.t .x{padding:14px 16px 18px}.t h3{margin:0;font-size:26px;font-weight:900;font-stretch:78%;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}.t p{margin:7px 0 0;font-size:16px;line-height:1.35;font-weight:550}
+.t .poster{height:140px;width:auto;border-radius:7px;flex:none}
+.streifen{position:absolute;inset:0}
+.t.breit{grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;align-items:center}.t.breit .d{height:190px;padding:0}.t.breit .x{padding:20px 28px}.t.breit h3{font-size:44px}.t.breit p{font-size:19px}
+.t .fuenf{gap:0}.fuenf .poster{height:112px;margin-left:-32px;box-shadow:0 0 0 3px var(--g)}.fuenf .poster:first-child{margin-left:0}
+.emo{display:grid!important;grid-template-columns:repeat(2,64px);gap:8px!important;align-content:center}.emo span{height:64px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:37px;line-height:1}
+.t .satz{align-items:flex-start;justify-content:flex-start;font-size:24px;font-weight:900;font-stretch:66%;line-height:1.04;height:168px}
+.t .rollen{flex-direction:column;gap:5px;font-weight:900;font-stretch:70%;font-size:26px;line-height:1.05;align-items:flex-start;justify-content:flex-end}.rollen span:nth-child(1){opacity:.45;font-size:.72em}.rollen span:nth-child(2){opacity:.75;font-size:.86em}
+.t .halb{padding:0;gap:0;flex-direction:column}.halb>span{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}.halb .fit{width:min(74%,170px)!important;margin:0}.halb>span:first-child .fit{margin-bottom:8px}.halb>span:last-of-type .fit{margin-top:8px}
+.halb>b{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#fff;color:#000;border-radius:99px;padding:5px 14px;font-size:15px;font-weight:800;line-height:1.2}
+.halb svg{height:62%;width:auto}
+.t .fh{padding:16px 16px 0;gap:8px}.fh b{flex:1;height:84px;border-radius:16px;display:grid;place-items:center;font-size:25px;font-weight:900;color:#fff;background:#d81f2b}.fh b+b{background:#35d967;color:#000}
+.t .rolle{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:12px}.rolle i{display:block;height:52px;border-radius:6px}
+.t .heiss{align-items:flex-end;gap:7px}.heiss i{flex:1;border-radius:5px 5px 0 0}
+/* 4: das Duell in drei echten Bildern statt weißer Balken */
+.duel{overflow:hidden}.story{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,256px));justify-content:center;gap:clamp(20px,4vw,56px);margin:56px auto 0;padding:0 22px 72px}
+.story li{display:flex;flex-direction:column}.story b{display:block;font-size:22px;font-weight:850;font-stretch:90%;line-height:1.15;margin-bottom:16px;min-height:2.3em;display:flex;align-items:flex-end;text-wrap:balance}.story .phone{box-shadow:none;border-radius:44px;padding:7px}.story .phone img{border-radius:37px;width:100%}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.top .store{display:none}.top.fest .kurz{display:inline-flex}.top .name{font-size:21px}
+.hero .laden{display:flex;gap:9px;margin-bottom:20px}.hero .laden .go{flex:1;padding-inline:8px}.hero h1{margin-bottom:16px}}
+@media(max-width:760px){.tiles{grid-template-columns:1fr 1fr;gap:10px}.t .d{height:136px;padding:12px 12px 0}.t .x{padding:11px 12px 15px}.t h3{font-size:23px;font-stretch:72%}.t p{font-size:15px}.t .poster{height:108px}.t .fuenf .poster{height:78px;margin-left:-29px}.t .fuenf .poster:first-child{margin-left:0}.emo{grid-template-columns:repeat(2,52px)}.emo span{height:52px;font-size:30px}.t .satz{font-size:19px;height:136px}.t .rollen{font-size:22px}.t.breit{display:flex;align-items:stretch}.t.breit .d{height:104px}.t.breit .x{padding:13px 14px 16px}.t.breit h3{font-size:32px}.t.breit p{font-size:16px}.fh b{height:70px;font-size:21px}.t .fh{padding:12px 12px 0}.t .halb{padding:0}.halb>b{font-size:14px;padding:4px 11px}.rolle i{height:42px}
+.story{grid-template-columns:repeat(3,min(60vw,250px));justify-content:start;gap:16px;overflow-x:auto;margin-top:38px;padding-bottom:52px;scroll-snap-type:x proximity;scroll-padding-left:22px;scrollbar-width:none}.story::-webkit-scrollbar{display:none}.story li{scroll-snap-align:start}.story b{font-size:19px;margin-bottom:12px}.story .phone{border-radius:38px;padding:6px}.story .phone img{border-radius:32px}}
+@media(max-width:374px){.hero .laden .go{font-size:14px}.t h3{font-size:20px;font-stretch:66%}.t .poster{height:88px}.t .fuenf .poster{height:72px;margin-left:-34px}.top .lang{padding-inline:12px;font-size:15px}.top .name{font-size:19px;gap:8px}}
+@media(max-width:480px){.film{height:clamp(110px,19vh,240px)}.top.fest .lang{display:none}}
