@@ -43,12 +43,35 @@ a:focus-visible{outline:3px solid #d7ff3d;outline-offset:4px;border-radius:8px}
 </div>
 <script>
 /* Lade-Link: iPhone/iPad → App Store, Android → Google Play, Computer → bleibt hier mit beiden Stores.
+   Herkunft: dieselbe Adresse steht in allen Profilen. Die Seite erkennt TikTok, Instagram, Facebook und
+   Pinterest am App-Browser (sonst am Referrer) und hängt nur den Kampagnennamen an den Store-Link:
+   App Store Connect › Analyse › Kampagnen (bio-tiktok …), Play Console › Nutzerakquisition.
+   YouTube ist so nicht sicher erkennbar, dort ?von=youtube eintragen. Es wird nichts gespeichert oder gesendet.
    Gegenstück zum Bewerten: /partyrilla/bewerten/ */
 (function () {
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  function herkunft() {
+    var von = (/[?&]von=([a-z]+)/i.exec(location.search) || [])[1];
+    if (von && /^(tiktok|instagram|facebook|pinterest|youtube)$/i.test(von)) return von.toLowerCase();
+    if (/musical_ly|BytedanceWebview|AppName\/ultralite|trill/i.test(ua)) return 'tiktok';
+    if (/Instagram/i.test(ua)) return 'instagram';
+    if (/FBAN|FBAV|FB_IAB/.test(ua)) return 'facebook';
+    if (/\[?Pinterest\/(iOS|Android)/i.test(ua)) return 'pinterest';
+    var ref = document.referrer || '';
+    var host = (/^https?:\/\/([^\/:?#]+)/i.exec(ref) || [])[1] || '';
+    if (/(^|\.)tiktok\.com$/i.test(host)) return 'tiktok';
+    if (/(^|\.)instagram\.com$/i.test(host)) return 'instagram';
+    if (/(^|\.)(facebook\.com|fb\.me)$/i.test(host)) return 'facebook';
+    if (/(^|\.)(pinterest\.[a-z.]+|pin\.it)$/i.test(host) || /^android-app:\/\/com\.pinterest/i.test(ref)) return 'pinterest';
+    if (/(^|\.)(youtube\.com|youtu\.be)$/i.test(host) || /^android-app:\/\/com\.google\.android\.youtube/i.test(ref)) return 'youtube';
+    return 'unbekannt';
+  }
+  var src = herkunft();
   var ios = document.getElementById('ios'), android = document.getElementById('android'), hint = document.getElementById('hint');
+  ios.href = 'https://apps.apple.com/app/apple-store/id6848997010?pt=129890054&ct=bio-' + src + '&mt=8';
+  android.href += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=social&utm_campaign=bio');
   var de = /^de/i.test(navigator.language || 'de');
   if (!de) {
     document.documentElement.lang = 'en';
