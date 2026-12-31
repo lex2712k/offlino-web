@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- Erzeugt mit lexaro-baukasten/tools/web/store-seiten.mjs -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tathandy laden</title>
+<meta name="description" content="Das Krimi-Spiel im Handy des Opfers. Der erste Fall ist gratis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tathandy">
+<meta property="og:title" content="Tathandy laden">
+<meta property="og:description" content="Das Krimi-Spiel im Handy des Opfers. Der erste Fall ist gratis.">
+<meta property="og:url" content="https://offlino.eu/tathandy/app/">
+<meta property="og:image" content="https://offlino.eu/tathandy/img/og-de.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2026">
+<link rel="icon" href="/tathandy/icon.png">
+<style>
+@font-face{font-family:Barlow;font-weight:800;font-display:swap;src:url(/tathandy/barlow-latin-800-normal.woff2) format("woff2")}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(/tathandy/barlow-latin-500-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0E2026;color:#ffffff;font:500 17px/1.5 Barlow,system-ui,sans-serif;text-align:center;padding:24px}
+.icon{width:104px;height:104px;border-radius:24px}
+h1{font-size:clamp(28px,8vw,38px);line-height:1.1;font-weight:800;margin:0;max-width:440px;text-wrap:balance}
+p{max-width:360px;margin:0;text-wrap:balance}
+p:empty{display:none}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+.btn{color:#0E2026;background:#F2C12E;font-size:18px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:14px}
+a:focus-visible{outline:3px solid #ffffff;outline-offset:4px}
+</style>
+</head>
+<body>
+<img class="icon" src="/tathandy/icon.png" alt="">
+<h1 id="h">Tathandy</h1>
+<p id="zeile">Das Krimi-Spiel im Handy des Opfers. Der erste Fall ist gratis.</p>
+<p id="hint">Öffne diesen Link am Handy oder wähle hier deinen Store.</p>
+<div class="stores">
+<a class="btn" id="android" href="https://play.google.com/store/apps/details?id=eu.offlino.tathandy">Google Play</a>
+</div>
+<script>
+(function () {
+  var T = {"de":{"titel":"Tathandy laden","h":"Tathandy","hint":"Öffne diesen Link am Handy oder wähle hier deinen Store.","los":"Der Store öffnet sich gleich. Falls nicht, tippe hier:","ios":"App Store","android":"Google Play","baldIos":"Tathandy kommt bald auch in den App Store.","zeile":"Das Krimi-Spiel im Handy des Opfers. Der erste Fall ist gratis."},"en":{"titel":"Get Victim's Phone","h":"Victim's Phone","hint":"Open this link on your phone or pick your store here.","los":"The store is about to open. If not, tap here:","ios":"App Store","android":"Google Play","baldIos":"Victim's Phone is coming to the App Store soon.","zeile":"The detective game inside the victim's phone. The first case is free."}};
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var lang = /^de/i.test(navigator.language || 'de') ? 'de' : 'en', t = T[lang];
+  var el = function (id) { return document.getElementById(id); };
+  var ios = el('ios'), android = el('android');
+  document.documentElement.lang = lang;
+  document.title = t.titel;
+  el('h').textContent = t.h;
+  el('zeile').textContent = t.zeile;
+  el('hint').textContent = t.hint;
+  if (ios) ios.textContent = t.ios;
+  if (android) android.textContent = t.android;
+  var ziel = isAndroid ? android : isIOS ? ios : null;
+  var bald = isAndroid ? t.baldAndroid : isIOS ? t.baldIos : '';
+  if (bald) el('hint').textContent = bald;
+  if (ziel) {
+    el('hint').textContent = (isAndroid && t.losAndroid) || t.los;
+    location.replace(ziel.href);
+  }
+})();
+</script>
+</body>
+</html>
