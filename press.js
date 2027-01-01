@@ -17,22 +17,27 @@
     });
   });
   var c = document.getElementById('px'); if (!c) return;
-  var g = c.getContext('2d'), N = 20, S = c.width / N, im = new Image();
+  // Raster: echtes Ergebnis der App (photo.ts, 15 × 15, Kontrast +1) für img/presse/panda.webp
+  var SOL = '000000000000000001110000011100011111000011110011100000011111111000000000111010011000110010000111100111000001111100111100001111000111100001110111011100001100111001100000000111000100000100010001000000000111000000000000000000000';
+  var g = c.getContext('2d'), N = 15, S = c.width / N, im = new Image();
   im.onload = function () {
-    var o = document.createElement('canvas'); o.width = o.height = N; var q = o.getContext('2d');
-    q.fillStyle = '#fff'; q.fillRect(0, 0, N, N); q.drawImage(im, 0, 0, N, N);
-    var d = q.getImageData(0, 0, N, N).data, on = [], i;
-    for (i = 0; i < N * N; i++) on.push(.3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2] < 168);
-    function photo() { g.fillStyle = '#FFE3A0'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); }
-    function draw(k) {   // k = 0…1: das Raster frisst sich diagonal durch das Foto
-      photo();
-      for (i = 0; i < N * N; i++) { var x = i % N, y = (i / N) | 0; if ((x + y) / (2 * N - 2) > k * 1.02) continue; g.fillStyle = '#fff'; g.fillRect(x * S, y * S, S, S); g.strokeStyle = '#C9D3EA'; g.lineWidth = 1; g.strokeRect(x * S + .5, y * S + .5, S - 1, S - 1); if (on[i]) { g.fillStyle = '#1E2A5E'; g.fillRect(x * S + 1.5, y * S + 1.5, S - 3, S - 3); } }
+    var o = document.createElement('canvas'); o.width = o.height = N; var q = o.getContext('2d'), i;
+    q.imageSmoothingQuality = 'high'; q.drawImage(im, 0, 0, N, N);
+    var d = q.getImageData(0, 0, N, N).data;
+    // a: Rätsel über dem Foto, b: Farben über dem Rätsel (je 0…1, diagonal)
+    function draw(a, b) {
+      g.drawImage(im, 0, 0, c.width, c.height);
+      for (i = 0; i < N * N; i++) {
+        var x = i % N, y = (i / N) | 0, k = (x + y + 1) / (2 * N - 1); if (k > a) continue;
+        var col = k <= b ? 'rgb(' + d[i * 4] + ',' + d[i * 4 + 1] + ',' + d[i * 4 + 2] + ')' : SOL[i] === '1' ? '#1E2A5E' : '#fff';
+        g.fillStyle = '#C9D3EA'; g.fillRect(x * S, y * S, S, S); g.fillStyle = col; g.fillRect(x * S + 1, y * S + 1, S - 2, S - 2);
+      }
     }
-    if (calm) { draw(.5); return; }
+    if (calm) { draw(1, 0); return; }
     var t0 = 0, run = false;
-    function tick(t) { if (!run) return; if (!t0) t0 = t; var u = ((t - t0) / 1000) % 8; draw(u < 1.4 ? -1 : u < 3.4 ? (u - 1.4) / 2 : u < 6.4 ? 1 : Math.max(-1, 1 - (u - 6.4) / .8)); requestAnimationFrame(tick); }
-    draw(.5);
-    new IntersectionObserver(function (x) { var v = x[0].isIntersecting; if (v && !run) { run = true; t0 = 0; requestAnimationFrame(tick); } else if (!v) run = false; }).observe(c);
+    function tick(t) { if (!run) return; if (!t0) t0 = t; var u = ((t - t0) / 1000) % 8.4; draw(u < 7.6 ? (u - 1.3) / 1.5 : 1 - (u - 7.6) / .8, u < 7.6 ? (u - 5) / 1.3 : 1); requestAnimationFrame(tick); }
+    draw(0, 0);
+    new IntersectionObserver(function (x) { var v = x[0].isIntersecting; if (v && !run) { run = true; t0 = 0; requestAnimationFrame(tick); } else if (!v) run = false; }, { threshold: .4 }).observe(c);
   };
-  im.src = '/img/mittel.webp';
+  im.src = '/img/presse/panda.webp';
 })();
