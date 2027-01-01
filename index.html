@@ -1,299 +1,73 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-src="web-de">
 <head>
 <meta charset="utf-8">
-<link rel="canonical" href="https://offlino.eu/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Offlino – über 29 Spiele ohne Internet</title>
-<meta name="description" content="Offlino: über 29 Spiele ohne Internet in einer App. Sudoku, Solitaire, Wasser sortieren, Mahjong, 4 gewinnt, Ludo und mehr – allein, gegen den Bot oder mit Freunden. Kostenlos für iPhone und Android.">
-<meta name="p:domain_verify" content="a24a796bcd1b6edc90b81cb1ff5eebfc">
+<title>Offlino – Spiele ohne Internet: über 29 Spiele in einer App</title>
+<meta name="description" content="Offlino: über 29 Spiele ohne Internet in einer App. Sudoku, Solitaire, Schach, Mahjong, Ludo und mehr, allein, gegen den Bot oder zu zweit an einem Handy.">
+<link rel="canonical" href="https://offlino.eu/">
+<link rel="alternate" hreflang="de" href="https://offlino.eu/">
+<link rel="alternate" hreflang="en" href="https://offlino.eu/en/">
+<link rel="alternate" hreflang="es" href="https://offlino.eu/es/">
+<link rel="alternate" hreflang="fr" href="https://offlino.eu/fr/">
+<link rel="alternate" hreflang="it" href="https://offlino.eu/it/">
+<link rel="alternate" hreflang="pt" href="https://offlino.eu/pt/">
+<link rel="alternate" hreflang="tr" href="https://offlino.eu/tr/">
+<link rel="alternate" hreflang="pl" href="https://offlino.eu/pl/">
+<link rel="alternate" hreflang="nl" href="https://offlino.eu/nl/">
+<link rel="alternate" hreflang="ja" href="https://offlino.eu/ja/">
+<link rel="alternate" hreflang="ko" href="https://offlino.eu/ko/">
+<link rel="alternate" hreflang="ru" href="https://offlino.eu/ru/">
+<link rel="alternate" hreflang="id" href="https://offlino.eu/id/">
+<link rel="alternate" hreflang="vi" href="https://offlino.eu/vi/">
+<link rel="alternate" hreflang="x-default" href="https://offlino.eu/en/">
 <meta name="apple-itunes-app" content="app-id=6840680002">
-<meta property="og:title" content="Offlino – über 29 Spiele ohne Internet">
-<meta property="og:description" content="Rätsel, Karten- und Brettspiele in einer App. Komplett offline, kostenlos.">
-<meta property="og:image" content="https://offlino.eu/og/duell.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Offlino">
+<meta property="og:url" content="https://offlino.eu/">
+<meta property="og:title" content="Offlino – Spiele ohne Internet: über 29 Spiele in einer App">
+<meta property="og:description" content="Offlino: über 29 Spiele ohne Internet in einer App. Sudoku, Solitaire, Schach, Mahjong, Ludo und mehr, allein, gegen den Bot oder zu zweit an einem Handy.">
+<meta property="og:image" content="https://offlino.eu/og/home-de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10A3B0">
-<link rel="icon" href="favicon.png">
-<link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face { font-family: Fredoka; font-weight: 600; font-display: swap; src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: Fredoka; font-weight: 700; font-display: swap; src: url(fonts/fredoka-latin-700-normal.woff2) format('woff2'); }
-@font-face { font-family: Nunito; font-weight: 600; font-display: swap; src: url(fonts/nunito-latin-600-normal.woff2) format('woff2'); }
-@font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url(fonts/nunito-latin-800-normal.woff2) format('woff2'); }
-@font-face { font-family: Nunito; font-weight: 900; font-display: swap; src: url(fonts/nunito-latin-900-normal.woff2) format('woff2'); }
-
-:root { --petrol:#10A3B0; --deep:#0B6F78; --ink:#14232A; --coral:#EB5A43; --sun:#FFC53D; --bg:#F3FAFB; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin:0; font: 600 17px/1.55 Nunito, system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-img { display:block; max-width:100%; height:auto; }
-a { color:#0B7C87; }
-.wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
-h1, h2, h3 { font-family: Fredoka, Nunito, system-ui, sans-serif; font-weight:700; letter-spacing:.2px; }
-h2 { font-size:clamp(30px, 4.4vw, 44px); line-height:1.08; margin:0 0 10px; }
-.lead { font-size:19px; color:#40525A; max-width:640px; margin:0 0 28px; }
-section { padding:76px 0; }
-
-.bar { position:absolute; inset:0 0 auto; z-index:5; padding:18px 0; }
-.bar .wrap { display:flex; align-items:center; gap:12px; }
-.bar img { width:46px; height:46px; border-radius:12px; box-shadow:0 3px 0 rgba(0,0,0,.18); }
-.bar .name { color:#fff; font:700 26px Fredoka, sans-serif; text-decoration:none; }
-.bar nav { margin-left:auto; display:flex; gap:20px; }
-.bar nav a { color:#fff; text-decoration:none; font-weight:800; opacity:.92; }
-@media (max-width:640px) { .bar nav { display:none; } }
-
-.hero { position:relative; overflow:hidden; color:#fff; padding:120px 0 96px;
-  background: radial-gradient(1200px 600px at 75% 30%, #2BC4CF 0%, rgba(43,196,207,0) 60%), linear-gradient(160deg, #13AEBA 0%, #0E8F9B 55%, #0B6F78 100%); }
-.rays { position:absolute; right:-10%; top:-30%; width:900px; height:900px; opacity:.16; pointer-events:none;
-  background: repeating-conic-gradient(from 0deg, #fff 0deg 9deg, transparent 9deg 24deg); border-radius:50%;
-  -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%);
-  animation: spin 80s linear infinite; }
-@keyframes spin { to { rotate: 360deg; } }
-.hero > .wrap { position:relative; display:grid; grid-template-columns: 1.05fr .95fr; gap:30px; align-items:center; }
-.kicker { display:inline-block; background:rgba(255,255,255,.18); border:2px solid rgba(255,255,255,.35); padding:6px 14px; border-radius:999px; font-weight:900; font-size:14px; letter-spacing:.6px; text-transform:uppercase; }
-.hero h1 { font-size:clamp(44px, 7.2vw, 84px); line-height:.98; margin:18px 0 18px; text-transform:uppercase; text-shadow:0 5px 0 rgba(0,0,0,.14); }
-.hero h1 .y { color:var(--sun); display:block; }
-.hero p.sub { font-size:20px; max-width:520px; margin:0 0 26px; opacity:.96; }
-.stage { position:relative; height:520px; display:grid; place-items:center; }
-.stage .m { position:relative; z-index:2; width:330px; margin-top:20px; filter: drop-shadow(0 22px 26px rgba(0,0,0,.28)); animation: bob 4s ease-in-out infinite; }
-.stage .t { position:absolute; width:118px; border-radius:24px; background:var(--c); border:5px solid #fff; box-shadow:0 8px 0 rgba(0,0,0,.18); padding:6px; animation: float 6s ease-in-out infinite; }
-.stage .t1 { left:2%; top:8%; rotate:-10deg; animation-delay:-1s; }
-.stage .t2 { right:4%; top:2%; rotate:8deg; animation-delay:-3s; }
-.stage .t3 { left:-2%; bottom:10%; rotate:7deg; animation-delay:-2s; }
-.stage .t4 { right:0; bottom:6%; rotate:-7deg; animation-delay:-4s; }
-.stage .t5 { left:40%; top:-4%; width:92px; rotate:-4deg; animation-delay:-5s; }
-@keyframes bob { 0%,100% { translate:0 0 } 50% { translate:0 -14px } }
-@keyframes float { 0%,100% { translate:0 0 } 50% { translate:0 -12px } }
-.hills { position:absolute; left:0; right:0; bottom:-1px; width:100%; height:70px; }
-
-.stores { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; }
-.badge { display:inline-flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; transition: transform .12s; }
-.badge img { height:54px; width:auto; display:block; }
-.badge:hover { transform: translateY(-2px); }
-.badge.soon { cursor:default; }
-.badge.soon img { opacity:.45; filter:grayscale(1); }
-.badge.soon:hover { transform:none; }
-.badge .wait { font:800 12.5px Nunito, sans-serif; color:#fff; opacity:.9; }
-.note { margin-top:14px; font-size:14px; opacity:.88; }
-
-.facts { margin-top:-50px; position:relative; z-index:3; }
-.facts .row { display:grid; grid-template-columns: repeat(5, 1fr); background:#fff; border-radius:26px; box-shadow:0 6px 0 rgba(12,74,82,.12), 0 18px 40px rgba(12,74,82,.10); overflow:hidden; }
-.fact { padding:24px 14px; text-align:center; border-right:2px solid #EEF4F5; }
-.fact:last-child { border-right:0; }
-.fact b { display:block; font:700 clamp(30px,4vw,44px)/1 Fredoka, sans-serif; color:var(--c); }
-.fact span { display:block; margin-top:6px; font-weight:800; color:#51636A; font-size:15px; }
-@media (max-width:760px) { .facts .row { grid-template-columns: repeat(2,1fr); } .fact { border-bottom:2px solid #EEF4F5; } .fact:nth-child(2n) { border-right:0; } .fact:last-child { grid-column: span 2; border-bottom:0; } }
-
-.shots { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 22px 22px; margin:0 -22px; scrollbar-width:thin; }
-.shots img { flex:none; width:250px; height:auto; border-radius:26px; scroll-snap-align:center; box-shadow:0 10px 26px rgba(12,74,82,.18); }
-
-.games { background:#fff; }
-.chips { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 22px; }
-.chip { border:0; cursor:pointer; padding:9px 16px; border-radius:999px; background:#EAF4F5; color:var(--deep); font:900 15px Nunito, sans-serif; }
-.chip[aria-pressed="true"] { background:var(--petrol); color:#fff; box-shadow:0 3px 0 var(--deep); }
-.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:16px; }
-@media (max-width:420px) { .grid { grid-template-columns: repeat(2, 1fr); gap:12px; } }
-.tile { position:relative; aspect-ratio: 1 / 1.02; border-radius:22px; background:var(--c); border:4px solid #fff; box-shadow:0 6px 0 rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.05); overflow:hidden; transition: transform .15s; }
-.tile:hover { transform: translateY(-3px) rotate(-1deg); }
-.tile .n { position:absolute; z-index:2; left:12px; top:10px; right:10px; color:#fff; font:700 17px/1.1 Fredoka, sans-serif; text-transform:uppercase; text-shadow:0 2px 0 rgba(0,0,0,.16); }
-.tile img { position:absolute; right:-8%; bottom:-7%; width:70%; filter: drop-shadow(0 6px 8px rgba(0,0,0,.2)); }
-.tile.hide { display:none; }
-
-.feat { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
-@media (max-width:900px) { .feat { grid-template-columns: repeat(2,1fr); } }
-@media (max-width:560px) { .feat { grid-template-columns: 1fr; } }
-.card { background:#fff; border-radius:24px; padding:24px; box-shadow:0 5px 0 rgba(12,74,82,.10); position:relative; overflow:hidden; }
-.card .ic { width:54px; height:54px; border-radius:16px; display:grid; place-items:center; font-size:28px; background:var(--c); box-shadow:0 4px 0 rgba(0,0,0,.14); margin-bottom:14px; }
-.card h3 { font-size:22px; margin:0 0 6px; }
-.card p { margin:0; color:#4A5B60; font-size:16px; }
-.card .tag { position:absolute; right:16px; top:18px; font-size:12px; font-weight:900; color:#fff; background:var(--coral); padding:3px 9px; border-radius:999px; }
-
-.band { background: linear-gradient(135deg, #FFC53D, #FF9E3D); border-radius:30px; padding:34px; display:grid; grid-template-columns: auto 1fr; gap:26px; align-items:center; box-shadow:0 6px 0 #D98A1E; }
-.band img { width:150px; }
-.band p { margin:0; font-size:18px; }
-@media (max-width:640px) { .band { grid-template-columns:1fr; text-align:center; padding:28px 22px; } .band img { margin:0 auto; width:120px; } }
-
-details { background:#fff; border-radius:18px; padding:16px 20px; margin-bottom:12px; box-shadow:0 4px 0 rgba(12,74,82,.08); }
-summary { cursor:pointer; font:700 19px Fredoka, sans-serif; list-style:none; display:flex; justify-content:space-between; gap:10px; }
-summary::-webkit-details-marker { display:none; }
-summary::after { content:'+'; font-size:24px; line-height:1; color:var(--petrol); }
-details[open] summary::after { content:'–'; }
-details p { margin:10px 0 2px; color:#4A5B60; }
-
-.final { color:#fff; text-align:center; background: linear-gradient(160deg, #13AEBA, #0B6F78); position:relative; overflow:hidden; }
-.final h2 { font-size:clamp(34px,5vw,56px); text-transform:uppercase; }
-.final .stores { justify-content:center; margin-top:24px; }
-.final img.m { width:150px; margin:0 auto 10px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); }
-.final .rays { left:50%; right:auto; top:-55%; margin-left:-450px; }
-footer { padding:28px 0 46px; font-size:14px; color:#4A5B60; }
-footer a { margin-right:16px; }
-
-@media (max-width:900px) {
-  .hero { padding:78px 0 72px; }
-  .hero > .wrap { grid-template-columns:1fr; gap:14px; }
-  .stage { height:250px; order:-1; }
-  .stage .m { width:180px; margin-top:14px; }
-  .stage .t { width:72px; border-radius:16px; border-width:4px; padding:3px; }
-  .stage .t5 { width:58px; left:calc(50% - 29px); top:-4%; }
-  .stage .t1 { left:4%; top:6%; } .stage .t2 { right:4%; top:4%; } .stage .t3 { left:2%; bottom:6%; } .stage .t4 { right:2%; bottom:4%; }
-  .hero h1 { margin:14px 0 12px; }
-  .hero p.sub { font-size:17px; margin-bottom:20px; }
-}
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
-</style>
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<meta name="p:domain_verify" content="a24a796bcd1b6edc90b81cb1ff5eebfc">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["MobileApplication","VideoGame"],"@id":"https://offlino.eu/#app","name":"Offlino","alternateName":"Offlino: Spiele ohne Internet","url":"https://offlino.eu/","description":"Über 29 Spiele in einer App – ganz ohne Internet. Rätsel, Kartenspiele und Brettspiele gegen den Bot oder mit Freunden an einem Handy.","applicationCategory":"GameApplication","operatingSystem":"iOS 15+, Android 7+","gamePlatform":["iPhone","Android"],"playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"inLanguage":["de","en","es","fr","it","pt","tr","pl","nl","ja","ko","ru","id","vi"],"image":"https://offlino.eu/icon.png","screenshot":["https://offlino.eu/img/s/de-home.webp","https://offlino.eu/img/s/de-schach.webp","https://offlino.eu/img/s/de-tipp.webp","https://offlino.eu/img/s/de-wasser.webp","https://offlino.eu/img/s/de-friend.webp"],"datePublished":"2026-12-07","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"installUrl":["https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002","https://play.google.com/store/apps/details?id=eu.offlino.games"],"sameAs":["https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002","https://play.google.com/store/apps/details?id=eu.offlino.games"],"author":{"@type":"Organization","name":"Offlino","url":"https://offlino.eu/","email":"support@offlino.eu"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich wirklich kein Internet?","acceptedAnswer":{"@type":"Answer","text":"Nein. Alle Spiele laufen komplett offline, auch im Flugmodus. Internet brauchst du nur für Käufe, Duell-Links und freiwillige Belohnungsvideos."}},{"@type":"Question","name":"Was kostet Offlino?","acceptedAnswer":{"@type":"Answer","text":"Die App ist kostenlos. Optional gibt es Token-Pakete für Extra-Hilfen und „Werbefrei“ als Einmalkauf. Es gibt kein Abo."}},{"@type":"Question","name":"Können wir zu zweit an einem Handy spielen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Das Handy liegt zwischen euch, jeder hat seine Seite. Ludo, Yatzy und Mau-Mau gehen bis zu viert, Imposter mit 3 bis 10 Spielern."}},{"@type":"Question","name":"Auf welchen Geräten läuft Offlino?","acceptedAnswer":{"@type":"Answer","text":"Auf dem iPhone ab iOS 15 und auf Android ab Version 7."}},{"@type":"Question","name":"Ist Offlino für Kinder?","acceptedAnswer":{"@type":"Answer","text":"Offlino ist für alle gedacht, die gern knobeln, ausdrücklich auch für Erwachsene. In den Stores ist die App ab 13 Jahren freigegeben, weil sie Werbung zeigt."}},{"@type":"Question","name":"Geht mein Fortschritt beim Handywechsel verloren?","acceptedAnswer":{"@type":"Answer","text":"Nein. Auf dem iPhone sichert Offlino deinen Stand über iCloud, auf Android über die normale Android-Sicherung deines Google-Kontos. Zwischen iPhone und Android lässt er sich nicht übertragen."}},{"@type":"Question","name":"Hat Offlino etwas mit Karten oder Rabatten zu tun?","acceptedAnswer":{"@type":"Answer","text":"Nein. Es gibt andere Angebote mit ähnlichem Namen. Dieses Offlino ist die Spiele-App „Offlino: Spiele ohne Internet“."}}]}</script>
 </head>
 <body>
-
-<header class="hero">
-  <div class="rays" aria-hidden="true"></div>
-  <div class="bar"><div class="wrap">
-    <img src="icon.png" alt=""><a class="name" href="index.html">Offlino</a>
-    <nav><a href="#spiele">Spiele</a><a href="#extras">Extras</a><a href="#fragen">Fragen</a><a href="support.html">Support</a></nav>
-  </div></div>
-  <div class="wrap">
-    <div>
-      <span class="kicker">Kostenlos · iPhone &amp; Android</span>
-      <h1>Kein WLAN?<span class="y">Kein Problem.</span></h1>
-      <p class="sub">Über 29 Spiele in einer App: Rätsel, Karten- und Brettspiele. Allein, gegen den Bot oder mit Freunden an einem Handy. Im Flugzeug, im Zug, im Funkloch.</p>
-      <div class="stores">
-        <a class="badge" data-store="ios" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002"><img src="img/badges/app-store-de.svg" alt="Laden im App Store" height="54"></a>
-        <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games"><img src="img/badges/google-play-de.svg" alt="Jetzt bei Google Play" height="54"></a>
-      </div>
-      <p class="note">Ohne Konto, ohne Abo. <em>29+ games, no internet needed.</em></p>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="t t1" style="--c:#1E9BF0"><img src="img/tiles/sudoku.webp" alt=""></div>
-      <div class="t t2" style="--c:#E0A21B"><img src="img/tiles/kronen.webp" alt=""></div>
-      <div class="t t3" style="--c:#4A6CF7"><img src="img/tiles/wasser.webp" alt=""></div>
-      <div class="t t4" style="--c:#FF6A52"><img src="img/tiles/vier.webp" alt=""></div>
-      <div class="t t5" style="--c:#27B866"><img src="img/tiles/solitaire.webp" alt=""></div>
-      <img class="m" src="img/ultra.webp" alt="">
-    </div>
-  </div>
-  <svg class="hills" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#F3FAFB" d="M0 40 C 240 0 480 70 720 36 C 960 4 1200 64 1440 30 L1440 70 L0 70 Z"/></svg>
-</header>
-
-<div class="facts"><div class="wrap"><div class="row">
-  <div class="fact" style="--c:#10A3B0"><b>29+</b><span>Spiele</span></div>
-  <div class="fact" style="--c:#EB5A43"><b>10.000+</b><span>Level</span></div>
-  <div class="fact" style="--c:#7B5CF0"><b>4</b><span>Stufen bis Ultra</span></div>
-  <div class="fact" style="--c:#22B07D"><b>14</b><span>Sprachen</span></div>
-  <div class="fact" style="--c:#E0A21B"><b>0 MB</b><span>Internet nötig</span></div>
-</div></div></div>
-
-<section>
-  <div class="wrap">
-    <h2>So sieht's aus</h2>
-    <p class="lead">Kräftige Farben, flüssige Animationen und ein Würfel-Maskottchen, das mit dir feiert.</p>
-    <div class="shots">
-      <img src="img/shots/1-home.webp" alt="Startseite von Offlino mit allen Spielen" loading="lazy" width="560" height="1217">
-      <img src="img/shots/7-schach.webp" alt="Schach gegen den Bot" loading="lazy" width="560" height="1217">
-      <img src="img/shots/3-kronen.webp" alt="Kronen-Rätsel" loading="lazy" width="560" height="1217">
-      <img src="img/shots/2-tipp.webp" alt="Tipp mit Erklärung" loading="lazy" width="560" height="1217">
-      <img src="img/shots/4-wasser.webp" alt="Wasser sortieren" loading="lazy" width="560" height="1217">
-      <img src="img/shots/5-vier.webp" alt="4 gewinnt gegen den Bot" loading="lazy" width="560" height="1217">
-      <img src="img/shots/6-mahjong.webp" alt="Mahjong" loading="lazy" width="560" height="1217">
-    </div>
-  </div>
-</section>
-
-<section class="games" id="spiele">
-  <div class="wrap">
-    <h2>Alle Spiele</h2>
-    <p class="lead">Jedes mit vier Stufen von Einfach bis Ultra und einer Anleitung zum Mitmachen. Alle Logik-Rätsel sind garantiert lösbar, ohne Raten.</p>
-    <div class="chips" role="group" aria-label="Spiele filtern">
-      <button class="chip" data-f="all" aria-pressed="true">Alle</button>
-      <button class="chip" data-f="r" aria-pressed="false">Rätsel</button>
-      <button class="chip" data-f="s" aria-pressed="false">Sortieren</button>
-      <button class="chip" data-f="k" aria-pressed="false">Karten</button>
-      <button class="chip" data-f="z" aria-pressed="false">Zu zweit</button>
-      <button class="chip" data-f="g" aria-pressed="false">Für die Runde</button>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section id="extras">
-  <div class="wrap">
-    <h2>Mehr als nur Spiele</h2>
-    <p class="lead">Kleine Extras, die Offlino zur Lieblings-App für zwischendurch machen.</p>
-    <div class="feat">
-      <div class="card"><div class="ic" style="--c:#FF6A52">⚔️</div><span class="tag">Neu</span><h3>Rätsel-Duell per Link</h3><p>Rätsel gelöst? Schick es per WhatsApp an einen Freund. Er bekommt genau dasselbe Level, und wer weniger Fehler macht, gewinnt.</p></div>
-      <div class="card"><div class="ic" style="--c:#5468FF">📸</div><span class="tag">Neu</span><h3>Dein Foto als Rätsel</h3><p>Mach aus einem Foto ein Nonogramm. Am Ende taucht dein Bild Stück für Stück wieder auf.</p></div>
-      <div class="card"><div class="ic" style="--c:#E0A21B">💡</div><h3>Tipps, die erklären</h3><p>Kein stumpfes Vorsagen: Jeder Tipp zeigt, warum der Zug stimmt. So wirst du von Rätsel zu Rätsel besser.</p></div>
-      <div class="card"><div class="ic" style="--c:#22B07D">📅</div><h3>Rätsel des Tages</h3><p>Jeden Tag drei neue Rätsel und deine Tage-Serie. Wie lange hältst du durch?</p></div>
-      <div class="card"><div class="ic" style="--c:#7B5CF0">👯</div><h3>Zu zweit an einem Handy</h3><p>Handy zwischen euch, jeder hat seine Seite. Mit Namen und laufendem Spielstand, bei Imposter bis zu 10 Spieler.</p></div>
-      <div class="card"><div class="ic" style="--c:#1E9BF0">📱</div><h3>Widget &amp; Sicherung</h3><p>Deine Serie direkt auf dem Homescreen (iPhone), und dein Fortschritt zieht beim Handywechsel automatisch mit.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="band">
-      <img src="img/trophy.webp" alt="" loading="lazy" width="207" height="360">
-      <div>
-        <h2>Fair, auch ohne Geld</h2>
-        <p>Alles ist kostenlos spielbar. Werbung gibt es nur zwischen den Leveln, nie mitten im Spiel und nie am ersten Tag. Wer sie nicht will, kauft einmal „Werbefrei“: für immer, kein Abo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="fragen" style="padding-top:20px">
-  <div class="wrap" style="max-width:820px">
-    <h2>Häufige Fragen</h2>
-    <details><summary>Brauche ich wirklich kein Internet?</summary><p>Nein. Alle Spiele laufen komplett offline, auch im Flugmodus. Internet brauchst du nur für Käufe, Duell-Links und freiwillige Belohnungsvideos.</p></details>
-    <details><summary>Was kostet Offlino?</summary><p>Die App ist kostenlos. Optional gibt es Token-Pakete für Extra-Hilfen und „Werbefrei“ als Einmalkauf. Es gibt kein Abo.</p></details>
-    <details><summary>Ist Offlino für Kinder?</summary><p>Offlino ist für alle gedacht, die gern knobeln, ausdrücklich auch für Erwachsene. In den Stores ist die App ab 13 Jahren freigegeben, weil sie Werbung zeigt.</p></details>
-    <details><summary>Geht mein Fortschritt beim Handywechsel verloren?</summary><p>Nein. Auf dem iPhone sichert Offlino deinen Stand über iCloud, auf Android über die normale Android-Sicherung deines Google-Kontos.</p></details>
-    <details><summary>Welche Daten sammelt Offlino?</summary><p>Kein Konto, keine Anmeldung. Für die Werbung fragt dich die App nach deiner Einwilligung. Alles Weitere steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></details>
-    <details><summary>Ich habe einen Fehler gefunden. Wohin damit?</summary><p>Schreib uns an <a href="mailto:support@offlino.eu">support@offlino.eu</a>. Wir lesen jede Nachricht.</p></details>
-  </div>
-</section>
-
-<section class="final">
-  <div class="rays" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <img class="m" src="img/einfach.webp" alt="" loading="lazy" width="300" height="300">
-    <h2>Bereit für die nächste Runde?</h2>
-    <p style="font-size:19px;margin:0">Lade Offlino kostenlos und spiel los, mit oder ohne Netz.</p>
-    <div class="stores">
-      <a class="badge" data-store="ios" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002"><img src="img/badges/app-store-de.svg" alt="Laden im App Store" height="54"></a>
-      <a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games"><img src="img/badges/google-play-de.svg" alt="Jetzt bei Google Play" height="54"></a>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap"><a href="index.html">Start</a><a href="support.html">Support</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><br>© 2026 Offlino</div></footer>
-
-<script>
-(function () {
-  var G = [
-    ['sudoku','Sudoku','#1E9BF0','r'],['kronen','Kronen-Rätsel','#E0A21B','r'],['nonogramme','Nonogramme','#5468FF','r'],
-    ['minesweeper','Minesweeper','#FF8A1F','r'],['shikaku','Shikaku','#7FB33A','r'],['hashi','Brücken','#2F80ED','r'],
-    ['pfad','Pfad füllen','#3B4A6B','r'],['farben','Farben verbinden','#25305E','r'],['pfeile','Pfeile','#00A6A6','r'],
-    ['zahlenpaare','Zahlenpaare','#E05297','r'],['kakuro','Kakuro','#5B5BD6','r'],['ausparken','Ausparken','#3D7BF7','r'],
-    ['wasser','Wasser sortieren','#4A6CF7','s'],['schrauben','Schrauben sortieren','#5B45C9','s'],['holzbloecke','Holzblöcke','#C8553D','s'],
-    ['2048','2048','#8A5CF6','s'],['mahjong','Mahjong','#1FA38E','s'],
-    ['solitaire','Solitaire','#27B866','k'],['freecell','Freecell','#1976D2','k'],['spider','Spider','#D6336C','k'],['maumau','Mau-Mau','#E2543F','k'],
-    ['vier','4 gewinnt','#FF6A52','z'],['ttt','Tic-Tac-Toe','#3D7BF7','z'],['schiffe','Schiffe versenken','#1270C2','z'],
-    ['schach','Schach','#3E8A57','z'],['dame','Dame','#B07A3E','z'],['muehle','Mühle','#D9893A','z'],['reversi','Reversi','#12A38F','z'],
-    ['ludo','Ludo','#F2A93B','g'],['yatzy','Yatzy','#7B5CF0','g'],['paare','Paare finden','#14B8A6','g'],['imposter','Imposter','#6A4FD6','g']
-  ];
-  var grid = document.getElementById('grid'), h = '';
-  G.forEach(function (g) {
-    h += '<div class="tile" data-k="' + g[3] + '" style="--c:' + g[2] + '"><span class="n">' + g[1] + '</span><img src="img/tiles/' + g[0] + '.webp" alt="" loading="lazy"></div>';
-  });
-  grid.innerHTML = h;
-  document.querySelectorAll('.chip').forEach(function (c) {
-    c.addEventListener('click', function () {
-      var f = c.getAttribute('data-f');
-      document.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-      grid.querySelectorAll('.tile').forEach(function (t) { t.classList.toggle('hide', f !== 'all' && t.getAttribute('data-k') !== f); });
-    });
-  });
-})();
-</script>
-<script src="stores.js"></script>
+<header class="hero"><div class="rays" aria-hidden="true"></div><div class="bar"><div class="wrap"><a class="name" href="/"><img src="/icon.png" alt="" width="46" height="46">Offlino</a><nav><a href="#spiele">Spiele</a><a href="#extras">Extras</a><a href="#faq">Fragen</a><a href="/support.html">Support</a></nav></div></div>
+<div class="wrap"><div><span class="kicker">Kostenlos · iPhone &amp; Android</span>
+<h1>Kein WLAN?<span class="y">Kein Problem!</span></h1>
+<p class="sub"><strong>Über 29 Spiele in einer App – und keins braucht Internet.</strong> Ob im Flugzeug, in der Bahn, im Funkloch oder einfach zwischendurch: Offlino hat immer das passende Spiel. Keine mobilen Daten, kein Warten.</p>
+<div class="stores">
+<a class="badge" data-store="ios" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002"><img src="/img/badges/app-store-de.svg" alt="App Store" height="54"></a>
+<a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games"><img src="/img/badges/google-play-de.svg" alt="Google Play" height="54"></a>
+</div><p class="note">Ohne Konto, ohne Abo.</p></div>
+<div class="stage" aria-hidden="true"><div class="t t1" style="--c:#1E9BF0"><img src="/img/tiles/sudoku.webp" alt=""></div><div class="t t2" style="--c:#E0A21B"><img src="/img/tiles/kronen.webp" alt=""></div><div class="t t3" style="--c:#4A6CF7"><img src="/img/tiles/wasser.webp" alt=""></div><div class="t t4" style="--c:#FF6A52"><img src="/img/tiles/vier.webp" alt=""></div><div class="t t5" style="--c:#27B866"><img src="/img/tiles/solitaire.webp" alt=""></div><img class="m" src="/img/ultra.webp" alt="" width="330" height="330"></div></div>
+<svg class="hills" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#F3FAFB" d="M0 40 C 240 0 480 70 720 36 C 960 4 1200 64 1440 30 L1440 70 L0 70 Z"/></svg></header>
+<main>
+<div class="facts"><div class="wrap"><div class="row"><div class="fact" style="--c:#10A3B0"><b>29+</b><span>Spiele</span></div><div class="fact" style="--c:#EB5A43"><b>10.000+</b><span>Level</span></div><div class="fact" style="--c:#7B5CF0"><b>4</b><span>Stufen bis Ultra</span></div><div class="fact" style="--c:#E0A21B"><b>0 MB</b><span>Internet nötig</span></div></div></div></div>
+<section><div class="wrap"><h2>So sieht&#x27;s aus</h2><div class="shots"><img src="/img/s/de-home.webp" alt="Startseite von Offlino mit allen Spielen" width="560" height="1214" loading=lazy><img src="/img/s/de-schach.webp" alt="Schach gegen den Bot" width="560" height="1214" loading=lazy><img src="/img/s/de-tipp.webp" alt="Kronen-Rätsel: Tipp mit Erklärung" width="560" height="1214" loading=lazy><img src="/img/s/de-friend.webp" alt="Air-Hockey zu zweit an einem Handy" width="560" height="1214" loading=lazy><img src="/img/s/de-wasser.webp" alt="Wasser sortieren" width="560" height="1214" loading=lazy></div></div></section>
+<section id="themen" class="flat"><div class="wrap"><h2>Welches Spiel passt gerade?</h2><div class="topics"><a href="/spiele-flugzeug-ohne-wlan/"><b>Im Flugzeug</b><span>Was im Flugmodus läuft, allein oder mit dem Sitznachbarn.</span></a><a href="/spiele-zu-zweit-ein-handy/"><b>Zu zweit</b><span>Ein Handy, zwei Spieler: von Schach bis Air-Hockey.</span></a><a href="/raetsel-offline/"><b>Rätsel</b><span>Sudoku, Nonogramme, Kakuro und Co., garantiert lösbar.</span></a><a href="/kartenspiele-offline/"><b>Karten</b><span>Solitaire, Spider, Freecell und Mau-Mau.</span></a><a href="/imposter-spiel-ohne-internet/"><b>Imposter</b><span>Das Partyspiel für 3 bis 10, mit Regeln und Tipps.</span></a><a href="/brettspiele-offline/"><b>Brettspiele</b><span>Schach, Dame, Mühle und Backgammon in vier Stärken.</span></a></div></div></section>
+<section class="games" id="spiele"><div class="wrap"><h2>Alle Spiele</h2><h3 class="gh">Logik-Rätsel</h3><p class="gp">Jedes Rätsel ist garantiert lösbar – mit Köpfchen, nicht mit Glück.</p><ul class="grid"><li><div class="tile" style="--c:#1E9BF0"><img src="/img/tiles/sudoku.webp" alt="" loading="lazy"></div><strong>Sudoku</strong><span>Fülle das Raster, sodass in jeder Zeile, Spalte und jedem Block jede Zahl genau einmal vorkommt.</span></li><li><div class="tile" style="--c:#5B5BD6"><img src="/img/tiles/kakuro.webp" alt="" loading="lazy"></div><strong>Kakuro</strong><span>Kreuzsummen: Fülle die Felder so, dass jede Reihe und Spalte die Summe ergibt.</span></li><li><div class="tile" style="--c:#E0A21B"><img src="/img/tiles/kronen.webp" alt="" loading="lazy"></div><strong>Kronen-Rätsel</strong><span>Setze eine Krone pro Zeile, Spalte und Farbfeld, ohne dass sie sich berühren.</span></li><li><div class="tile" style="--c:#5468FF"><img src="/img/tiles/nonogramme.webp" alt="" loading="lazy"></div><strong>Nonogramme</strong><span>Male Felder anhand der Zahlen aus und decke ein Bild auf.</span></li><li><div class="tile" style="--c:#7FB33A"><img src="/img/tiles/shikaku.webp" alt="" loading="lazy"></div><strong>Shikaku</strong><span>Teile das Feld in Rechtecke, jedes mit genau einer Zahl.</span></li><li><div class="tile" style="--c:#2F80ED"><img src="/img/tiles/hashi.webp" alt="" loading="lazy"></div><strong>Brücken</strong><span>Verbinde alle Inseln mit der richtigen Zahl an Brücken.</span></li><li><div class="tile" style="--c:#25305E"><img src="/img/tiles/farben.webp" alt="" loading="lazy"></div><strong>Farben verbinden</strong><span>Verbinde gleiche Farben, ohne dass sich Linien kreuzen.</span></li><li><div class="tile" style="--c:#3B4A6B"><img src="/img/tiles/pfad.webp" alt="" loading="lazy"></div><strong>Pfad füllen</strong><span>Zieh eine Linie durch alle Felder.</span></li><li><div class="tile" style="--c:#00A6A6"><img src="/img/tiles/pfeile.webp" alt="" loading="lazy"></div><strong>Pfeile</strong><span>Räume das Feld ab, indem du Pfeile in die richtige Reihenfolge bringst.</span></li><li><div class="tile" style="--c:#E05297"><img src="/img/tiles/zahlenpaare.webp" alt="" loading="lazy"></div><strong>Zahlenpaare</strong><span>Streiche gleiche Zahlen oder Paare mit Summe 10.</span></li><li><div class="tile" style="--c:#FF8A1F"><img src="/img/tiles/minesweeper.webp" alt="" loading="lazy"></div><strong>Minesweeper</strong><span>Finde alle Minen. Ohne Raten, immer logisch lösbar.</span></li><li><div class="tile" style="--c:#3D7BF7"><img src="/img/tiles/ausparken.webp" alt="" loading="lazy"></div><strong>Ausparken</strong><span>Schieb die Autos zur Seite, bis das goldene Auto aus dem Parkplatz fahren kann.</span></li><li><div class="tile" style="--c:#E0A21B"><img src="/img/tiles/schachraetsel.webp" alt="" loading="lazy"></div><strong>Schachrätsel</strong><span>Finde in jeder Stellung den besten Zug.</span></li><li><div class="tile" style="--c:#7B5CF0"><img src="/img/tiles/raten.webp" alt="" loading="lazy"></div><strong>Wörterraten</strong><span>Finde das Wort mit 5 Buchstaben in 6 Versuchen.</span></li><li><div class="tile" style="--c:#EF6A4C"><img src="/img/tiles/galgen.webp" alt="" loading="lazy"></div><strong>Galgenmännchen</strong><span>Errate das Wort Buchstabe für Buchstabe, bevor die Zeichnung fertig ist.</span></li></ul><h3 class="gh">Sortieren &amp; Kombinieren</h3><ul class="grid"><li><div class="tile" style="--c:#4A6CF7"><img src="/img/tiles/wasser.webp" alt="" loading="lazy"></div><strong>Wasser sortieren</strong><span>Sortiere die Farben, bis jedes Glas nur eine Farbe hat.</span></li><li><div class="tile" style="--c:#5B45C9"><img src="/img/tiles/schrauben.webp" alt="" loading="lazy"></div><strong>Schrauben sortieren</strong><span>Sortiere die Muttern nach Farben auf die Schrauben.</span></li><li><div class="tile" style="--c:#C8553D"><img src="/img/tiles/holzbloecke.webp" alt="" loading="lazy"></div><strong>Holzblöcke</strong><span>Lege Blöcke ab und räume volle Reihen.</span></li><li><div class="tile" style="--c:#8A5CF6"><img src="/img/tiles/2048.webp" alt="" loading="lazy"></div><strong>2048</strong><span>Schiebe gleiche Zahlen zusammen bis zur 2048.</span></li><li><div class="tile" style="--c:#1FA38E"><img src="/img/tiles/mahjong.webp" alt="" loading="lazy"></div><strong>Mahjong Solitaire</strong><span>Finde freie Steinpaare und räume das Feld ab.</span></li><li><div class="tile" style="--c:#14B8A6"><img src="/img/tiles/paare.webp" alt="" loading="lazy"></div><strong>Paare finden</strong><span>Decke zwei gleiche Karten auf.</span></li><li><div class="tile" style="--c:#2FB36B"><img src="/img/tiles/obst.webp" alt="" loading="lazy"></div><strong>Obstsalat</strong><span>Lass Früchte ins Glas fallen: Zwei gleiche verschmelzen zur nächstgrößeren.</span></li><li><div class="tile" style="--c:#2F80ED"><img src="/img/tiles/sandfluss.webp" alt="" loading="lazy"></div><strong>Sandfluss</strong><span>Zeichne Linien und lenk den fließenden Sand in die passenden Gläser.</span></li><li><div class="tile" style="--c:#6A4FD6"><img src="/img/tiles/triomatch.webp" alt="" loading="lazy"></div><strong>Trio Match</strong><span>Sammle drei gleiche Kacheln, bevor deine Ablage voll ist.</span></li></ul><h3 class="gh">Kartenspiele</h3><ul class="grid"><li><div class="tile" style="--c:#27B866"><img src="/img/tiles/solitaire.webp" alt="" loading="lazy"></div><strong>Solitaire</strong><span>Der Kartenklassiker: Leg alle Karten von Ass bis König ab.</span></li><li><div class="tile" style="--c:#D6336C"><img src="/img/tiles/spider.webp" alt="" loading="lazy"></div><strong>Spider Solitaire</strong><span>Baue Reihen von König bis Ass.</span></li><li><div class="tile" style="--c:#1976D2"><img src="/img/tiles/freecell.webp" alt="" loading="lazy"></div><strong>Freecell</strong><span>Solitaire mit vier freien Zellen, fast immer lösbar.</span></li><li><div class="tile" style="--c:#E2543F"><img src="/img/tiles/maumau.webp" alt="" loading="lazy"></div><strong>Mau-Mau</strong><span>Werde als Erster deine Karten los.</span></li></ul><h3 class="gh">Zu zweit oder gegen den Bot</h3><p class="gp">Gegen den Bot in vier Stärken – oder mit einem Freund an einem Handy: Das Handy liegt zwischen euch, jeder hat seine Seite.</p><ul class="grid"><li><div class="tile" style="--c:#3E8A57"><img src="/img/tiles/schach.webp" alt="" loading="lazy"></div><strong>Schach</strong><span>Setze den gegnerischen König schachmatt.</span></li><li><div class="tile" style="--c:#FF6A52"><img src="/img/tiles/vier.webp" alt="" loading="lazy"></div><strong>4 in einer Reihe</strong><span>Bring vier Steine in eine Reihe, bevor es der Gegner schafft.</span></li><li><div class="tile" style="--c:#1270C2"><img src="/img/tiles/schiffe.webp" alt="" loading="lazy"></div><strong>Schiffe versenken</strong><span>Finde und versenke die Flotte des Gegners.</span></li><li><div class="tile" style="--c:#B07A3E"><img src="/img/tiles/dame.webp" alt="" loading="lazy"></div><strong>Dame</strong><span>Schlage alle Steine des Gegners.</span></li><li><div class="tile" style="--c:#D9893A"><img src="/img/tiles/muehle.webp" alt="" loading="lazy"></div><strong>Mühle</strong><span>Bilde Mühlen und nimm dem Gegner Steine weg.</span></li><li><div class="tile" style="--c:#12A38F"><img src="/img/tiles/reversi.webp" alt="" loading="lazy"></div><strong>Reversi</strong><span>Dreh die Steine des Gegners um.</span></li><li><div class="tile" style="--c:#3D7BF7"><img src="/img/tiles/ttt.webp" alt="" loading="lazy"></div><strong>Tic-Tac-Toe</strong><span>Drei in einer Reihe gewinnt.</span></li><li><div class="tile" style="--c:#16A6C9"><img src="/img/tiles/airhockey.webp" alt="" loading="lazy"></div><strong>Air-Hockey</strong><span>Schieß den Puck ins gegnerische Tor – wer zuerst 5 Tore hat, gewinnt.</span></li><li><div class="tile" style="--c:#0E8F9B"><img src="/img/tiles/tischtennis.webp" alt="" loading="lazy"></div><strong>Tischtennis</strong><span>Schlag den Ball über das Netz – wer zuerst 7 Punkte hat, gewinnt.</span></li><li><div class="tile" style="--c:#F08A24"><img src="/img/tiles/fussball.webp" alt="" loading="lazy"></div><strong>Fußball</strong><span>Schnipp deine Spieler gegen den Ball – wer zuerst 3 Tore schießt, gewinnt.</span></li><li><div class="tile" style="--c:#8A5CF6"><img src="/img/tiles/cuppong.webp" alt="" loading="lazy"></div><strong>Cup Pong</strong><span>Wirf die Bälle in die Becher – wer zuerst alle abräumt, gewinnt.</span></li><li><div class="tile" style="--c:#E8A317"><img src="/img/tiles/kaesekaestchen.webp" alt="" loading="lazy"></div><strong>Käsekästchen</strong><span>Zieh Linien und schnapp dir die meisten Kästchen.</span></li><li><div class="tile" style="--c:#D6468E"><img src="/img/tiles/billard.webp" alt="" loading="lazy"></div><strong>Billard</strong><span>Versenke alle deine Kugeln und zum Schluss die Schwarze.</span></li><li><div class="tile" style="--c:#3B4A6B"><img src="/img/tiles/darts.webp" alt="" loading="lazy"></div><strong>Darts</strong><span>Wirf dich von 301 genau auf 0. Wer zuerst dort ist, gewinnt.</span></li><li><div class="tile" style="--c:#C2417C"><img src="/img/tiles/backgammon.webp" alt="" loading="lazy"></div><strong>Backgammon</strong><span>Würfle, zieh deine Steine ums Brett und bring sie als Erster raus.</span></li></ul><h3 class="gh">Für die ganze Runde</h3><p class="gp">Bis zu 4 Spieler an einem Handy, bei Imposter sogar bis zu 10.</p><ul class="grid"><li><div class="tile" style="--c:#F2A93B"><img src="/img/tiles/ludo.webp" alt="" loading="lazy"></div><strong>Ludo</strong><span>Bring alle Figuren ins Ziel.</span></li><li><div class="tile" style="--c:#7B5CF0"><img src="/img/tiles/yatzy.webp" alt="" loading="lazy"></div><strong>Yatzy</strong><span>Würfle die besten Kombinationen.</span></li><li><div class="tile" style="--c:#6A4FD6"><img src="/img/tiles/imposter.webp" alt="" loading="lazy"></div><strong>Imposter</strong><span>Partyspiel: Wer kennt das geheime Wort nicht?</span></li></ul></div></section>
+<section id="extras"><div class="wrap"><h2>Mehr als nur Spiele</h2><div class="feat"><div class="card"><div class="ic" style="--c:#FF6A52" aria-hidden="true">⚔️</div><h3>Rätsel-Duell per Link</h3><p>Rätsel gelöst? Schick es per WhatsApp an Freunde. Sie bekommen genau dasselbe Level, und wer weniger Fehler macht, gewinnt.</p></div><div class="card"><div class="ic" style="--c:#5468FF" aria-hidden="true">📸</div><h3>Dein Foto als Rätsel</h3><p>Mach aus einem Foto ein Nonogramm. Am Ende taucht dein Bild Stück für Stück wieder auf.</p></div><div class="card"><div class="ic" style="--c:#E0A21B" aria-hidden="true">💡</div><h3>Tipps, die erklären</h3><p>Jeder Tipp zeigt, warum der Zug stimmt. So wirst du von Rätsel zu Rätsel besser.</p></div><div class="card"><div class="ic" style="--c:#22B07D" aria-hidden="true">📅</div><h3>Rätsel des Tages</h3><p>Jeden Tag neue Rätsel und deine Tage-Serie. Wie lange hältst du durch?</p></div><div class="card"><div class="ic" style="--c:#7B5CF0" aria-hidden="true">👯</div><h3>Zu zweit an einem Handy</h3><p>Handy zwischen euch, jeder hat seine Seite. Mit Namen und laufendem Spielstand.</p></div><div class="card"><div class="ic" style="--c:#1E9BF0" aria-hidden="true">📱</div><h3>Widget &amp; Sicherung</h3><p>Deine Serie direkt auf dem Homescreen (iPhone), und dein Fortschritt zieht beim Handywechsel automatisch mit.</p></div></div></div></section>
+<section class="flat"><div class="wrap"><div class="band"><img src="/img/trophy.webp" alt="" loading="lazy" width="207" height="360"><div><h2>Fair, auch ohne Geld</h2><p>Alles ist kostenlos spielbar. Werbung gibt es nur zwischen den Leveln, nie mitten im Spiel und nie am ersten Tag. Wer sie nicht will, kauft einmal „Werbefrei“: für immer, kein Abo.</p></div></div></div></section>
+<section id="faq"><div class="wrap narrow"><h2>Häufige Fragen</h2><details open><summary>Brauche ich wirklich kein Internet?</summary><p>Nein. Alle Spiele laufen komplett offline, auch im Flugmodus. Internet brauchst du nur für Käufe, Duell-Links und freiwillige Belohnungsvideos.</p></details><details><summary>Was kostet Offlino?</summary><p>Die App ist kostenlos. Optional gibt es Token-Pakete für Extra-Hilfen und „Werbefrei“ als Einmalkauf. Es gibt kein Abo.</p></details><details><summary>Können wir zu zweit an einem Handy spielen?</summary><p>Ja. Das Handy liegt zwischen euch, jeder hat seine Seite. Ludo, Yatzy und Mau-Mau gehen bis zu viert, Imposter mit 3 bis 10 Spielern.</p></details><details><summary>Auf welchen Geräten läuft Offlino?</summary><p>Auf dem iPhone ab iOS 15 und auf Android ab Version 7.</p></details><details><summary>Ist Offlino für Kinder?</summary><p>Offlino ist für alle gedacht, die gern knobeln, ausdrücklich auch für Erwachsene. In den Stores ist die App ab 13 Jahren freigegeben, weil sie Werbung zeigt.</p></details><details><summary>Geht mein Fortschritt beim Handywechsel verloren?</summary><p>Nein. Auf dem iPhone sichert Offlino deinen Stand über iCloud, auf Android über die normale Android-Sicherung deines Google-Kontos. Zwischen iPhone und Android lässt er sich nicht übertragen.</p></details><details><summary>Hat Offlino etwas mit Karten oder Rabatten zu tun?</summary><p>Nein. Es gibt andere Angebote mit ähnlichem Namen. Dieses Offlino ist die Spiele-App „Offlino: Spiele ohne Internet“.</p></details></div></section>
+<section class="final"><div class="rays" aria-hidden="true"></div><div class="wrap"><img class="m" src="/img/einfach.webp" alt="" loading="lazy" width="300" height="300"><h2>Bereit für die nächste Runde?</h2><p>Lade Offlino kostenlos und spiel los, mit oder ohne Netz.</p><div class="stores">
+<a class="badge" data-store="ios" href="https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002"><img src="/img/badges/app-store-de.svg" alt="App Store" height="54"></a>
+<a class="badge" data-store="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games"><img src="/img/badges/google-play-de.svg" alt="Google Play" height="54"></a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><p><a href="/spiele-flugzeug-ohne-wlan/">Im Flugzeug</a> <a href="/spiele-zu-zweit-ein-handy/">Zu zweit</a> <a href="/raetsel-offline/">Rätsel</a> <a href="/kartenspiele-offline/">Karten</a> <a href="/imposter-spiel-ohne-internet/">Imposter</a> <a href="/brettspiele-offline/">Brettspiele</a> <a href="/presse/">Presse</a></p><p><a href="/">Offlino</a><a href="/support.html">Support</a><a href="/datenschutz.html">Datenschutz</a><a href="/impressum.html">Impressum</a></p>
+<p class="langs"><a href="/en/" hreflang="en" lang="en">English</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/fr/" hreflang="fr" lang="fr">Français</a> <a href="/it/" hreflang="it" lang="it">Italiano</a> <a href="/pt/" hreflang="pt" lang="pt">Português</a> <a href="/tr/" hreflang="tr" lang="tr">Türkçe</a> <a href="/pl/" hreflang="pl" lang="pl">Polski</a> <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a> <a href="/ja/" hreflang="ja" lang="ja">日本語</a> <a href="/ko/" hreflang="ko" lang="ko">한국어</a> <a href="/ru/" hreflang="ru" lang="ru">Русский</a> <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a> <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></p><p>© 2027 Offlino</p></div></footer>
+<script src="/stores.js"></script>
+<script src="/lang.js"></script>
 </body>
 </html>

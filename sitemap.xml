@@ -1,9 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://offlino.eu/</loc></url>
+  <url><loc>https://offlino.eu/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/es/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/fr/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/it/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/pt/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/tr/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/pl/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/nl/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/ja/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/ko/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/ru/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/id/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/vi/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/spiele-flugzeug-ohne-wlan/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/spiele-zu-zweit-ein-handy/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/raetsel-offline/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/kartenspiele-offline/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/imposter-spiel-ohne-internet/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/brettspiele-offline/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/presse/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/support.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/offline-games-for-flights/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/two-player-games-one-phone/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/offline-puzzle-games/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/offline-card-games/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/imposter-game-offline/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/offline-board-games/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/press/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://offlino.eu/en/support/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://offlino.eu/impressum.html</loc></url>
   <url><loc>https://offlino.eu/datenschutz.html</loc></url>
-  <url><loc>https://offlino.eu/support.html</loc></url>
   <url><loc>https://offlino.eu/tapcost/</loc></url>
   <url><loc>https://offlino.eu/tapcost/support.html</loc></url>
   <url><loc>https://offlino.eu/tapcost/datenschutz.html</loc></url>
@@ -12,7 +40,7 @@
   <url><loc>https://offlino.eu/vendlings/support.html</loc></url>
   <url><loc>https://offlino.eu/vendlings/datenschutz.html</loc></url>
   <url><loc>https://offlino.eu/vendlings/privacy.html</loc></url>
-<url><loc>https://offlino.eu/apps/</loc></url>
+  <url><loc>https://offlino.eu/apps/</loc></url>
   <url><loc>https://offlino.eu/filmhead/</loc></url>
   <url><loc>https://offlino.eu/filmhead/en.html</loc></url>
   <url><loc>https://offlino.eu/filmhead/support.html</loc></url>

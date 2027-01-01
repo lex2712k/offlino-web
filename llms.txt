@@ -1,0 +1,66 @@
+# Offlino
+
+> Offlino is a free app for iPhone and Android with 29+ games that work without internet: logic puzzles, card games, board games and games for two people on one phone. No account, no subscription.
+
+Not related to other products called Offlino (cards, savings or retail). The app is listed as "Offlino: Offline Games" and in German as "Offlino: Spiele ohne Internet".
+
+## Facts
+
+- Works fully offline, including airplane mode. Internet is only needed for purchases, duel links and optional reward videos.
+- Price: free, with ads between levels (never during a game, never on the first day). Optional one-time "Ad-free" purchase and token packs.
+- Devices: iPhone with iOS 15 or later, Android 7 or later. About 32 MB on iPhone.
+- Players: solo, against a bot at four strengths, two players on one phone, up to 4 in Ludo, Yatzy and Crazy Eights, 3 to 10 in Imposter.
+- Every logic puzzle is guaranteed to be solvable without guessing.
+- App languages: Deutsch, English, Español, Français, Italiano, Português, Türkçe, Polski, Nederlands, 日本語, 한국어, Русский, Bahasa Indonesia, Tiếng Việt
+- No online multiplayer against strangers.
+
+## Download
+
+- [App Store](https://apps.apple.com/app/offlino-spiele-ohne-internet/id6840680002)
+- [Google Play](https://play.google.com/store/apps/details?id=eu.offlino.games)
+
+## Games
+
+- Logic and word puzzles: Sudoku, Kakuro, Crown Puzzle, Nonograms, Shikaku, Bridges, Connect Colours, Fill the Path, Arrows, Number Pairs, Minesweeper, Park Out, Chess Puzzles, Word Guess, Hangman
+- Sorting and matching: Water Sort, Screw Sort, Wood Blocks, 2048, Mahjong Solitaire, Memory, Fruit Salad, Sand Flow, Trio Match
+- Card games: Solitaire, Spider Solitaire, FreeCell, Crazy Eights
+- Two players or vs. bot: Chess, Four in a Row, Battleships, Checkers, Mills, Reversi, Tic-Tac-Toe, Air Hockey, Table Tennis, Football, Cup Pong, Dots and Boxes, Pool, Darts, Backgammon
+- For groups: Ludo, Yatzy, Imposter
+
+## Pages in English
+
+- [Home](https://offlino.eu/en/)
+- [Games for a flight that work without WiFi](https://offlino.eu/en/offline-games-for-flights/): These phone games work in airplane mode: sudoku, solitaire, chess, two-player games and more. Includes a quick checklist for before take-off.
+- [Two-player games on one phone, no internet](https://offlino.eu/en/two-player-games-one-phone/): Games for two on one phone, offline: chess, air hockey, pool, darts, checkers, battleships and more. Free for iPhone and Android.
+- [Puzzle games that work offline](https://offlino.eu/en/offline-puzzle-games/): Logic puzzles without internet: sudoku, nonograms, kakuro, shikaku, bridges and more in one app. Always solvable, with hints that explain why.
+- [Card games that work without internet](https://offlino.eu/en/offline-card-games/): Play Solitaire, Spider, FreeCell and Crazy Eights without internet. Free for iPhone and Android, with no account and no subscription.
+- [The Imposter game: one phone, 3 to 10 people, no internet](https://offlino.eu/en/imposter-game-offline/): Play the Imposter word game with friends on one phone, without internet. Rules, a sample round and tips for 3 to 10 players. Free.
+- [Offline board games against the computer](https://offlino.eu/en/offline-board-games/): Play chess, checkers, mills, backgammon, reversi and Ludo without internet, against the computer at four strengths or with friends on one phone.
+- [Press facts and images](https://offlino.eu/en/press/)
+- [Support](https://offlino.eu/en/support/)
+
+## Seiten auf Deutsch
+
+- [Startseite](https://offlino.eu/)
+- [Spiele fürs Flugzeug, die ohne WLAN laufen](https://offlino.eu/spiele-flugzeug-ohne-wlan/): Diese Handyspiele laufen im Flugmodus: Sudoku, Solitaire, Schach, Spiele zu zweit und mehr. Mit Checkliste für die Zeit vor dem Abflug.
+- [Spiele zu zweit an einem Handy, ohne Internet](https://offlino.eu/spiele-zu-zweit-ein-handy/): Spiele für zwei an einem Handy, offline: Schach, Air-Hockey, Billard, Darts, Dame, Schiffe versenken und mehr. Kostenlos für iPhone und Android.
+- [Rätsel, die offline laufen](https://offlino.eu/raetsel-offline/): Logik-Rätsel ohne Internet: Sudoku, Nonogramme, Kakuro, Shikaku, Brücken und mehr in einer App. Garantiert lösbar, mit Tipps, die erklären.
+- [Kartenspiele, die ohne Internet laufen](https://offlino.eu/kartenspiele-offline/): Solitaire, Spider, Freecell und Mau-Mau ohne Internet spielen. Kostenlos für iPhone und Android, ohne Konto und ohne Abo.
+- [Imposter spielen: ein Handy, 3 bis 10 Leute, kein Internet](https://offlino.eu/imposter-spiel-ohne-internet/): Imposter mit Freunden an einem Handy spielen, ohne Internet. Regeln, Ablauf, Tipps und Beispielrunde für 3 bis 10 Spieler. Kostenlos.
+- [Brettspiele offline gegen den Computer](https://offlino.eu/brettspiele-offline/): Schach, Dame, Mühle, Backgammon, Reversi und Ludo ohne Internet spielen, gegen den Computer in vier Stärken oder zu zweit an einem Handy.
+- [Presse](https://offlino.eu/presse/)
+
+## Optional
+
+- [Español](https://offlino.eu/es/)
+- [Français](https://offlino.eu/fr/)
+- [Italiano](https://offlino.eu/it/)
+- [Português](https://offlino.eu/pt/)
+- [Türkçe](https://offlino.eu/tr/)
+- [Polski](https://offlino.eu/pl/)
+- [Nederlands](https://offlino.eu/nl/)
+- [日本語](https://offlino.eu/ja/)
+- [한국어](https://offlino.eu/ko/)
+- [Русский](https://offlino.eu/ru/)
+- [Bahasa Indonesia](https://offlino.eu/id/)
+- [Tiếng Việt](https://offlino.eu/vi/)
