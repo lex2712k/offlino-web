@@ -18,6 +18,7 @@
     if (g) g.textContent = t.g[g.getAttribute('data-g')];
     document.title = t.doc;
     document.getElementById('help').href = t.url;
+    document.getElementById('home').href = '/partyrilla/' + (l === 'de' ? '' : l + '/');
     document.getElementById('privacy').href = '/partyrilla/' + (l === 'de' ? 'datenschutz' : 'privacy') + '/';
   }
   // Code nur aus erlaubten Zeichen, nie als HTML einsetzen.
