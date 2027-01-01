@@ -10,7 +10,7 @@
 </head>
 <body>
 <img src="/icon.png" alt="Offlino">
-<div>Danke, dass du Offlino bewertest! ⭐</div>
+<div id="t">Danke, dass du Offlino bewertest! ⭐</div>
 <p id="hint">Du wirst gleich zum Store weitergeleitet.</p>
 <a id="ios" href="https://apps.apple.com/app/id6840680002?action=write-review">iPhone: im App Store bewerten</a>
 <a id="android" href="https://play.google.com/store/apps/details?id=eu.offlino.games">Android: bei Google Play bewerten</a>
@@ -22,9 +22,18 @@
   var isAndroid = /Android/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
   var ios = document.getElementById('ios').href, android = document.getElementById('android').href;
-  if (isAndroid) { document.getElementById('hint').textContent = 'Im Play Store etwas nach unten scrollen und Sterne antippen.'; location.replace(android); }
+  // Deutsch für Deutsch, sonst Englisch
+  var de = /^de/i.test((navigator.languages || [navigator.language])[0] || 'en');
+  function T(d, e) { return de ? d : e; }
+  if (!de) {
+    document.documentElement.lang = 'en'; document.title = 'Rate Offlino';
+    document.getElementById('t').textContent = 'Thanks for rating Offlino! ⭐';
+    document.getElementById('hint').textContent = 'Taking you to the store.';
+    document.getElementById('ios').textContent = 'iPhone: rate in the App Store'; document.getElementById('android').textContent = 'Android: rate on Google Play';
+  }
+  if (isAndroid) { document.getElementById('hint').textContent = T('Im Play Store etwas nach unten scrollen und Sterne antippen.', 'In the Play Store, scroll down a little and tap the stars.'); location.replace(android); }
   else if (isIOS) location.replace(ios);
-  else document.getElementById('hint').textContent = 'Öffne diesen Link am Handy – oder wähle hier deinen Store:';
+  else document.getElementById('hint').textContent = T('Öffne diesen Link am Handy – oder wähle hier deinen Store:', 'Open this link on your phone, or choose your store here:');
 })();
 </script>
 </body>
