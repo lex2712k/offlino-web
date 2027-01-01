@@ -32,8 +32,18 @@
   var btn = document.getElementById('copy');
   if (navigator.clipboard) {
     btn.hidden = false;
-    btn.addEventListener('click', function () {
-      navigator.clipboard.writeText(c).then(function () { btn.textContent = t.copied; });
-    });
+    var copy = function () { navigator.clipboard.writeText(c).then(function () { btn.textContent = t.copied; }, function () {}); };
+    btn.addEventListener('click', copy);
+    // Beim Tipp auf den Store-Knopf gleich mitkopieren, in der App reicht dann „Code einfügen“.
+    // Sofort (nicht asynchron) kopieren, sonst kommt der Seitenwechsel zum Store zuvor.
+    var now = function () {
+      var f = document.createElement('textarea');
+      f.value = c; f.readOnly = true; f.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+      document.body.appendChild(f); f.select(); f.setSelectionRange(0, 4);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      f.remove();
+      if (ok) btn.textContent = t.copied; else copy();
+    };
+    document.querySelectorAll('.store a').forEach(function (a) { a.addEventListener('click', now); });
   }
 })();
