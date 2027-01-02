@@ -11,7 +11,7 @@ Not related to other products called Offlino (cards, savings or retail). The app
 - Devices: iPhone with iOS 15 or later, Android 7 or later. About 32 MB on iPhone.
 - Players: solo, against a bot at four strengths, two players on one phone, up to 4 in Ludo, Yatzy and Crazy Eights, 3 to 10 in Imposter.
 - Every logic puzzle is guaranteed to be solvable without guessing.
-- App languages: Deutsch, English, Español, Français, Italiano, Português, Türkçe, Polski, Nederlands, 日本語, 한국어, Русский, Bahasa Indonesia, Tiếng Việt
+- App languages: Deutsch, English, Español, Français, Italiano, Português, Türkçe, Polski, Nederlands, 日本語, 한국어, Русский, Bahasa Indonesia, Tiếng Việt. Coming with the next update: العربية, ไทย, Svenska, Norsk, Dansk, 繁體中文, Čeština, Română, Magyar, Ελληνικά
 - No online multiplayer against strangers.
 
 ## Download
@@ -64,3 +64,13 @@ Not related to other products called Offlino (cards, savings or retail). The app
 - [Русский](https://offlino.eu/ru/)
 - [Bahasa Indonesia](https://offlino.eu/id/)
 - [Tiếng Việt](https://offlino.eu/vi/)
+- [العربية](https://offlino.eu/ar/)
+- [ไทย](https://offlino.eu/th/)
+- [Svenska](https://offlino.eu/sv/)
+- [Norsk](https://offlino.eu/nb/)
+- [Dansk](https://offlino.eu/da/)
+- [繁體中文](https://offlino.eu/zh/)
+- [Čeština](https://offlino.eu/cs/)
+- [Română](https://offlino.eu/ro/)
+- [Magyar](https://offlino.eu/hu/)
+- [Ελληνικά](https://offlino.eu/el/)
