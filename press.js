@@ -41,3 +41,31 @@
   };
   im.src = '/img/presse/panda.webp';
 })();
+
+// Anonymer Zähler, gleiche Lösung wie auf der Partyrilla-Presseseite: kein Cookie, nichts im Gerätespeicher,
+// feste Kennung für alle Besucher (zählt also Aufrufe, keine Personen). Text dazu: datenschutz.html Nr. 8
+(function () {
+  if (location.hostname !== 'offlino.eu' || navigator.webdriver || !window.fetch) return;
+  var ref = document.referrer, host = '', von;
+  if (ref) { try { host = new URL(ref).hostname; } catch (e) { host = 'andere'; } }
+  var q = (location.search.match(/[?&]von=([a-z0-9-]{1,24})(?:&|$)/) || [])[1];
+  if (q) von = q;
+  else if (!ref) von = 'direkt';
+  else if (host === location.hostname) von = 'eigene-seite';
+  else if (/mail|outlook|(^|\.)(gmx|web)\.(de|net)$/.test(host)) von = 'mail';
+  else if (/(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant|startpage)\./.test(host)) von = 'suche';
+  else von = 'andere';
+  function zaehl(type, was) {
+    var p = { seite: document.documentElement.lang, von: von }; if (was) p.was = was;
+    try {
+      fetch('https://nom.telemetrydeck.com/v2/', { method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify([{ appID: '29EC9691-6E5A-4BFE-8CEC-3E75505D5EFD', clientUser: 'presseseite', sessionID: 'presseseite', type: type, payload: p }]) }).catch(function () {});
+    } catch (e) { /* die Seite geht vor */ }
+  }
+  zaehl('Press.opened');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    if (a.hasAttribute('download')) zaehl('Press.download', /\.zip$/.test(a.href) ? 'kit' : 'bild');
+    else if (/^https:\/\/(apps\.apple|play\.google)\.com\//.test(a.href)) zaehl('Press.store', /apple/.test(a.href) ? 'apple' : 'google');
+  });
+})();
