@@ -36,6 +36,10 @@ Not related to other products called Offlino (cards, savings or retail). The app
 - [Card games that work without internet](https://offlino.eu/en/offline-card-games/): Play Solitaire, Spider, FreeCell and Crazy Eights without internet. Free for iPhone and Android, with no account and no subscription.
 - [The Imposter game: one phone, 3 to 10 people, no internet](https://offlino.eu/en/imposter-game-offline/): Play the Imposter word game with friends on one phone, without internet. Rules, a sample round and tips for 3 to 10 players. Free.
 - [Offline board games against the computer](https://offlino.eu/en/offline-board-games/): Play chess, checkers, mills, backgammon, reversi and Ludo without internet, against the computer at four strengths or with friends on one phone.
+- [Printable puzzles](https://offlino.eu/en/printable-puzzles/): 211 printable puzzles as PDF: sudoku, nonograms and kakuro in several levels, with solutions. Free, no sign-up, with a large print set.
+- [Printable sudoku](https://offlino.eu/en/printable-sudoku/): 108 printable sudoku puzzles: easy, medium, hard, ultra and large print. Free PDFs with solutions, no sign-up. Fits A4 and US Letter.
+- [Printable nonograms](https://offlino.eu/en/printable-nonograms/): 36 printable nonograms in 10×10, 15×15 and 20×20. Each one turns into a picture. Free PDFs with solutions, no sign-up.
+- [Printable kakuro](https://offlino.eu/en/printable-kakuro/): 36 printable kakuro puzzles in three levels, with solutions and a table of the most useful sums. Free PDFs, no sign-up.
 - [Press facts and images](https://offlino.eu/en/press/)
 - [Support](https://offlino.eu/en/support/)
 
@@ -48,6 +52,10 @@ Not related to other products called Offlino (cards, savings or retail). The app
 - [Kartenspiele, die ohne Internet laufen](https://offlino.eu/kartenspiele-offline/): Solitaire, Spider, Freecell und Mau-Mau ohne Internet spielen. Kostenlos für iPhone und Android, ohne Konto und ohne Abo.
 - [Imposter spielen: ein Handy, 3 bis 10 Leute, kein Internet](https://offlino.eu/imposter-spiel-ohne-internet/): Imposter mit Freunden an einem Handy spielen, ohne Internet. Regeln, Ablauf, Tipps und Beispielrunde für 3 bis 10 Spieler. Kostenlos.
 - [Brettspiele offline gegen den Computer](https://offlino.eu/brettspiele-offline/): Schach, Dame, Mühle, Backgammon, Reversi und Ludo ohne Internet spielen, gegen den Computer in vier Stärken oder zu zweit an einem Handy.
+- [Rätsel zum Ausdrucken](https://offlino.eu/raetsel-zum-ausdrucken/): 211 Rätsel zum Ausdrucken als PDF: Sudoku, Nonogramme und Kakuro in mehreren Stufen, mit Lösungen. Kostenlos und ohne Anmeldung, auch in Großdruck.
+- [Sudoku zum Ausdrucken](https://offlino.eu/sudoku-zum-ausdrucken/): 108 Sudokus zum Ausdrucken: Einfach, Mittel, Schwer, Ultra und in Großdruck. Kostenlose PDFs mit Lösungen, ohne Anmeldung.
+- [Nonogramme zum Ausdrucken](https://offlino.eu/nonogramm-zum-ausdrucken/): 36 Nonogramme zum Ausdrucken in 10×10, 15×15 und 20×20. Jedes ergibt ein Bild. Kostenlose PDFs mit Lösungen, ohne Anmeldung.
+- [Kakuro zum Ausdrucken](https://offlino.eu/kakuro-zum-ausdrucken/): 36 Kakuros zum Ausdrucken in drei Stufen, mit Lösungen und einer Tabelle der wichtigsten Summen. Kostenlose PDFs, ohne Anmeldung.
 - [Presse](https://offlino.eu/presse/)
 
 ## Optional
